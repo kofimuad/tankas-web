@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Agent scratch workspace (transient; see AGENTS.md)
+.scratch/
