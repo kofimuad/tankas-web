@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tankas Design Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=DM+Sans:wght@400;600&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research brief for a design decision, warm because the product is a game
+   IDEA a quest log: the cleanup loop drawn as a route of stations, each with the app we borrow from
+   PICTURE the six-station Tankas loop with reference apps pinned under each stop
+   COLOUR white ground, deep forest band, brand leaf green, cedi gold for money, ember for urgency
+   TYPE Fredoka (display, the proposed face) + Nunito (text)
+   LAYOUT finding and loop across the first screen; then findings, references, context, proposals, decisions */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1510);--ink:light-dark(#10231a,#e6efe9);--mute:light-dark(#53665b,#93a89b);
+--line:light-dark(#dfe7e2,#22342a);--soft:light-dark(#f3f7f4,#12201a);
+--forest:#0b3d24;--leaf:#38e07b;--leafink:light-dark(#0b8a44,#5be894);
+--gold:#ffc233;--ember:#ff6b3d;--lagoon:#2da8ff;--grape:#8b5cf6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:600}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:600;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--leafink)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--forest);color:#eaf6ee}
+.hero p{color:#bfd8c8;font-size:18px}
+.hero h1{color:#fff;max-width:20ch;margin-bottom:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-weight:700;font-size:15px}
+.nav a{color:var(--leaf);text-decoration:none}
+.loop{margin-top:30px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.loop::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+.st{position:relative;text-align:center;padding:0 6px}
+.dot{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:700 22px Fredoka,sans-serif;color:#06110a;background:var(--leaf);border:5px solid var(--forest);position:relative}
+.st:nth-child(5) .dot,.st:nth-child(6) .dot{background:var(--gold)}
+.st b{display:block;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.st small{display:block;color:#a9c6b4;font-size:13.5px;line-height:1.4;margin:2px 0 8px}
+.chip{display:inline-block;margin:2px;padding:3px 9px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff26;color:#eaf6ee;font-size:13px;font-weight:700;white-space:nowrap}
+.verdict{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.verdict div{background:#ffffff0f;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+.verdict b{color:var(--gold);font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;display:block;margin-bottom:4px}
+.verdict span{color:#cfe3d6;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:20px}
+.big{font:700 clamp(34px,4vw,44px)/1 Fredoka,sans-serif;color:var(--leafink)}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin-bottom:6px}
+.so{margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff6dc,#2a2410);border:1px solid light-dark(#f4dc93,#4a3d16);font-size:15px}
+.so b{color:light-dark(#8a5a00,#ffc233)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;padding:10px 10px;border-bottom:2px solid var(--ink)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+.s{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.s i{display:block;height:74px}
+.s div{padding:10px 12px;font-size:14px;line-height:1.4}
+.s b{display:block;font-size:15px}
+.s code{font-size:13px;color:var(--mute)}
+.type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ty{border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.ty.rec{border:2px solid var(--leaf)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--leaf);color:#06110a;margin-bottom:8px}
+.tag.old{background:var(--line);color:var(--ink)}
+.ty .d{font-size:30px;line-height:1.1;margin:4px 0}
+.ty .n{font-size:40px;line-height:1}
+.ty p{font-size:15px;color:var(--mute);margin:8px 0 0}
+.mech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mech .card{padding:18px}
+.pill{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.p-ok{background:light-dark(#dff8e8,#12301f);color:var(--leafink)}
+.p-new{background:light-dark(#ffe6dc,#3a1c12);color:light-dark(#b23c12,#ff9a78)}
+ol.dec{padding-left:22px;margin:0}ol.dec li{margin-bottom:12px;max-width:80ch}
+.src{columns:2;column-gap:32px;font-size:14.5px;padding-left:18px}.src li{margin-bottom:6px;break-inside:avoid}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.grid3,.mech{grid-template-columns:minmax(0,1fr)}.type{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.loop{grid-template-columns:minmax(0,1fr);gap:14px}
+.loop::before{left:29px;right:auto;top:10px;bottom:10px;width:8px;height:auto;background:linear-gradient(180deg,var(--leaf),var(--gold))}
+.st{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 14px;text-align:left;padding:0}
+.dot{margin:0;grid-row:span 3}
+.verdict,.two{grid-template-columns:minmax(0,1fr)}
+.src{columns:1}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:800;color:var(--mute)}td:first-child{white-space:normal;font-size:16px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Tankas should play like a game and pay like a bank</h1>
+<p>Research for the Tankas redesign, done before any screens get drawn. Sources: Mobbin's studies of 859 streak designs, 1,460 onboarding flows and 2,108 dashboards; the gamified apps people already love; mobile-money design work from African markets; and the Tankas frontend and API as they stand today. The direction: Duolingo-level warmth and celebration on the game side, fintech-level clarity wherever cedis are involved.</p>
+<nav class="nav"><a href="#findings">Mobbin findings</a><a href="#references">Reference apps</a><a href="#context">Ghana context</a><a href="#today">Tankas today</a><a href="#system">Design system direction</a><a href="#decide">Decisions for you</a><a href="#sources">Sources</a></nav>
+
+<div class="loop" aria-label="The Tankas loop and the apps each step borrows from">
+<div class="st"><span class="dot">1</span><b>Spot</b><small>Find mess on the map, pick up a quest</small><span class="chip">Pokémon GO</span><span class="chip">Litterati</span></div>
+<div class="st"><span class="dot">2</span><b>Report</b><small>Photo, GPS, AI labels, +15 pts</small><span class="chip">Litterati</span><span class="chip">Coliba</span></div>
+<div class="st"><span class="dot">3</span><b>Rally</b><small>Join or lead a cleanup group</small><span class="chip">Strava</span><span class="chip">Duolingo friends</span></div>
+<div class="st"><span class="dot">4</span><b>Clean</b><small>Before and after, verified</small><span class="chip">Runna recap</span><span class="chip">Finch</span></div>
+<div class="st"><span class="dot">5</span><b>Level up</b><small>Points, tiers, badges, streaks, ranks</small><span class="chip">Duolingo</span><span class="chip">Apple rings</span></div>
+<div class="st"><span class="dot">6</span><b>Get paid</b><small>Points to GHS, MoMo, GHS 2 per kg</small><span class="chip">Monzo</span><span class="chip">Coliba</span></div>
+</div>
+
+<div class="verdict">
+<div><b>Make it feel alive</b><span>Add quests, a character, and a celebration screen after every verified cleanup. Today the app reads like an admin dashboard.</span></div>
+<div><b>Make streaks forgiving</b><span>Cleanups aren't a daily habit. Count weeks instead of days, keep the bar low, and give repairs and freezes.</span></div>
+<div><b>Keep money serious</b><span>Points can be playful. Cedis are shown plainly: one balance, pending versus paid, exact rates, MoMo status.</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="findings">
+<div class="wrap">
+<h2>Mobbin's own research says to build on feeling, not on counting</h2>
+<p>Mobbin keeps its screen library behind a login, so I couldn't browse its collections from here. Its public research studies were readable, and they cover the three things Tankas depends on most.</p>
+<div class="grid3">
+<div class="card"><div class="big">859</div><h3>streak designs</h3>
+<ul>
+<li>Nearly every streak counts <b>days</b>, not progress. People end up chasing the number.</li>
+<li>Four levers make a streak feel personal: hope, pattern completion, anthropomorphism and fear.</li>
+<li>Duolingo let people keep a streak with a single lesson: <b>40% more</b> users held a 7-day streak. Allowing two freezes brought <b>200,000 more</b> people back every day. Users with a friend streak were <b>22% more</b> likely to finish their lesson.</li>
+<li>Lally (UCL): missing a single day doesn't change whether a habit forms. Finch shows a missed day as something you can repair with a hammer, not as a blank.</li>
+</ul>
+<div class="so"><b>For Tankas:</b> the API's <code>volunteer_streak</code> counts consecutive days, but nobody cleans a gutter every day. Use a weekly streak that any action keeps alive (report, join, verify, collect). Add a <b>team streak</b> for cleanup groups, and give a repair instead of a reset.</div>
+</div>
+<div class="card"><div class="big">1,460</div><h3>onboarding flows</h3>
+<ul>
+<li>The average is 25 screens, with a range of 3 to 187. Finance averages 40 and maps apps 13. Web runs about 21% shorter than iOS.</li>
+<li>Long flows feel short when they use five devices: a progress bar, personal questions, a mirror of your answers, a taste of the product, and a plan built from what you said.</li>
+<li>Monzo's progress bar names each of its four steps. BitePal asks you to name a raccoon halfway through, and people finish all 61 screens.</li>
+</ul>
+<div class="so"><b>For Tankas:</b> show the map of issues near you before asking for sign-up. Ask two questions (neighbourhood; reporter, volunteer or collector), then finish onboarding by handing over the first quest. Hold back MoMo details until someone has something to withdraw.</div>
+</div>
+<div class="card"><div class="big">2,108</div><h3>dashboard screens</h3>
+<ul>
+<li>"Dashboard" is Mobbin's most searched term, and 1 in 5 apps use one as the home screen.</li>
+<li>The best dashboards give people a vocabulary: "keep my streak", "close my rings", Oura's Readiness score.</li>
+<li>They anticipate how you'll feel. Runna packages a run into a celebratory recap before you've decided how it went.</li>
+</ul>
+<div class="so"><b>For Tankas:</b> the home screen shouldn't open on 8 stat tiles. It should be <b>today</b>: one named score, the next quest nearby, and your streak. Every verified cleanup ends on a recap: kg removed, points, cedis, the team, a badge.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="references" style="background:var(--soft)">
+<div class="wrap">
+<h2>What to take from each reference app, and what to leave behind</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>App</th><th>What it gets right</th><th>Borrow for Tankas</th><th>Leave behind</th></tr></thead>
+<tbody>
+<tr><td>Duolingo</td><td>A character with feelings, daily quests with surprise rewards, a gem shop, "Commit to my goal" copy, celebration screens</td><td>Daily and weekly quests, weekly leagues, chunky tactile buttons, a full-screen celebration on every win</td><td>Guilt notifications at 11:47pm and countdown timers</td></tr>
+<tr><td>Finch</td><td>A pet that grows when you act, repairable missed days, a pause mode, home-screen widgets</td><td>Something that visibly grows with your work: a neighbourhood that gets cleaner, or a character that levels up</td><td>Paywalls on wellbeing</td></tr>
+<tr><td>Pokémon GO</td><td>Tasks picked up at real places, 15 to 30 minutes each, 7 stamps unlock a breakthrough</td><td>Quests pinned to the map; a weekly 7-stamp card that unlocks a bonus reward</td><td>Placing content only where it's dense, which favours rich areas</td></tr>
+<tr><td>Strava</td><td>Kudos, personal records, motivation built on your own progress more than on rivalry</td><td>Kudos on cleanups; personal bests like "biggest haul" and "longest team streak"</td><td>Unexplained jargon (new users don't know what "kudos" means)</td></tr>
+<tr><td>Apple Fitness</td><td>Three rings to close: a phrase people now say out loud</td><td>One named weekly goal people can say: "I cleared my block this week"</td><td>Three goals at once</td></tr>
+<tr><td>Litterati</td><td>Photo-tag litter, a map, leaderboards, group challenges for schools and companies</td><td>Group challenges: schools, churches, companies, estates</td><td>Logging without any reward</td></tr>
+<tr><td>Forest</td><td>Virtual coins plant real trees</td><td>Always show real-world impact (kg, sites cleared) next to points</td><td>Points that feel unconnected to the real world</td></tr>
+<tr><td>Coliba</td><td>Collectors paid by MTN MoMo; households earn points they can swap for airtime or data; users asked for food vouchers</td><td>Airtime, data and food vouchers in the rewards catalogue; MoMo as the default payout</td><td>Running the whole flow over SMS</td></tr>
+<tr><td>Monzo / Cleo</td><td>Named steps, plain money language, history you can trust</td><td>A wallet with one balance, pending versus paid, exact rates, a receipt per withdrawal</td><td>Spin wheels and cash lotteries (LitterLotto, Alma), which feel like gambling with real money</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="context">
+<div class="wrap two">
+<div>
+<h2>Design for a GHS 1,000 Android on prepaid data</h2>
+<p>I found no Ghana-specific UX research. The closest evidence comes from CGAP and IDEO.org's mobile-money work, the Branch app's Africa launch, and Coliba's GSMA case studies. Their lessons carry over:</p>
+<ul>
+<li><b>Data costs money.</b> Many users check their data balance by SMS before opening a heavy app. Keep illustrations as SVG, use one variable font family, avoid video, and compress photos before upload.</li>
+<li><b>Cheap phones.</b> Small screens and little memory. Animate only transforms, keep celebrations short, and respect reduced motion.</li>
+<li><b>Icons are less obvious than designers think.</b> Desktop metaphors like an "X" to close tested poorly. Every icon needs a text label, and the main actions are words.</li>
+<li><b>Let people look before they register.</b> Exploring before sign-up builds trust, especially when money is involved.</li>
+<li><b>Mobile money is the bank.</b> MTN MoMo, Telecel Cash and AT Money are how people get paid. Name the network and show the number being paid.</li>
+</ul>
+</div>
+<div>
+<h2>The money has to add up on screen</h2>
+<p>These are the rules in the API today. The design should make each one visible, not leave people guessing:</p>
+<table>
+<thead><tr><th>Rule</th><th style="text-align:right">Value</th></tr></thead>
+<tbody>
+<tr><td>Report an issue</td><td style="text-align:right">15 pts</td></tr>
+<tr><td>Cleanup, by difficulty and priority</td><td style="text-align:right">10 to 60 pts</td></tr>
+<tr><td>Points to cash</td><td style="text-align:right">100 pts = GHS 1</td></tr>
+<tr><td>Smallest withdrawal</td><td style="text-align:right">GHS 5 (500 pts)</td></tr>
+<tr><td>Collector payment</td><td style="text-align:right">GHS 2 per kg</td></tr>
+<tr><td>Gold tier</td><td style="text-align:right">501 pts</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-top:10px">The API README says gold starts at 2,000 points. The code (<code>points_calculator.py</code>) and the frontend (<code>lib/design.ts</code>) both use 501, so the README is out of date.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="today" style="background:var(--soft)">
+<div class="wrap">
+<h2>Tankas today: sound foundations, but it looks like an admin dashboard</h2>
+<div class="mech">
+<div class="card"><h3>Already built <span class="pill p-ok">keep</span></h3><ul>
+<li>Light and dark tokens in <code>app/globals.css</code>, with a contrast rule that brand green is never used as text on white</li>
+<li>Hugeicons, a capsule bottom tab bar, a sidebar, pills, stat tiles and a tier ring</li>
+<li>21 routes covering issues, groups, collections, the wallet, leaderboards and admin</li>
+<li>Backend: points, 3 tiers, achievement and weekly badges, 5 leaderboards, a streak counter, MoMo through Paystack</li>
+</ul></div>
+<div class="card"><h3>Missing for "fun" <span class="pill p-new">new</span></h3><ul>
+<li><b>Quests don't exist</b> in the API. They need a backend model: quest definitions, user progress, rewards.</li>
+<li><b>The tier ladder is short.</b> Gold at 501 points is about 34 reports, after which there's nothing left to climb. It needs levels, or more tiers above gold.</li>
+<li><b>Badges are stored as emoji</b>, which render differently on every Android phone. Drawn badge art would look the same everywhere.</li>
+<li>No character, no celebration moments, no sound or haptics, no kudos. Syne reads as fashion rather than play.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="system">
+<div class="wrap">
+<h2>Proposed direction: keep the green, add the cedi</h2>
+<p>These proposals are for you to react to. They aren't decisions yet. Recommendation: keep <code>#38E07B</code> so the brand carries over, and build a warmer, more game-like palette around it. Gold always means money, ember means urgency or streaks, and lagoon means verified.</p>
+<div class="sw">
+<div class="s"><i style="background:#38e07b"></i><div><b>Leaf</b><code>#38E07B</code><br>Brand, main buttons, progress. A fill colour only, never text on white.</div></div>
+<div class="s"><i style="background:#0b3d24"></i><div><b>Forest</b><code>#0B3D24</code><br>Hero grounds, the wallet card, the dark-mode base</div></div>
+<div class="s"><i style="background:#ffc233"></i><div><b>Cedi gold</b><code>#FFC233</code><br>Money, coins, rewards, the gold tier. Dark text on top.</div></div>
+<div class="s"><i style="background:#ff6b3d"></i><div><b>Ember</b><code>#FF6B3D</code><br>Streaks, high priority, "hot" issues. A fill colour only.</div></div>
+<div class="s"><i style="background:#2da8ff"></i><div><b>Lagoon</b><code>#2DA8FF</code><br>Verified, info, water and drains</div></div>
+<div class="s"><i style="background:#8b5cf6"></i><div><b>Grape</b><code>#8B5CF6</code><br>Rare quests, hard difficulty, special badges</div></div>
+</div>
+<p class="note" style="margin-top:10px">The alternative is a kente-inspired palette in flag green, gold and red with black. It's strongly local, but it reads as national or government. Only worth it if Tankas wants that association.</p>
+
+<h3 style="margin-top:34px;font-size:24px">Type: rounded, heavy and friendly with numbers</h3>
+<div class="type">
+<div class="ty rec"><span class="tag">Recommended</span><div class="d" style="font-family:Fredoka;font-weight:600">Clean the gutter on Ring Road</div><div class="n" style="font-family:Fredoka;font-weight:700">+60 pts · GHS 12.40</div><p style="font-family:Nunito">Fredoka for headings and numbers, Nunito for body text. Both are free variable fonts with game energy that stay legible at small sizes on cheap screens. Nunito is the closest free match to Duolingo's rounded house style.</p></div>
+<div class="ty"><span class="tag" style="background:var(--gold)">Lightest on data</span><div class="d" style="font-family:Nunito;font-weight:900">Clean the gutter on Ring Road</div><div class="n" style="font-family:Nunito;font-weight:900">+60 pts · GHS 12.40</div><p style="font-family:Nunito">Nunito alone, weight 900 for display and 400 to 700 for text. One font file means the fewest bytes, with slightly less personality.</p></div>
+<div class="ty"><span class="tag" style="background:var(--grape);color:#fff">Loudest</span><div class="d" style="font-family:'Baloo 2';font-weight:800">Clean the gutter on Ring Road</div><div class="n" style="font-family:'Baloo 2';font-weight:800">+60 pts · GHS 12.40</div><p style="font-family:Nunito">Baloo 2 with Nunito. The most cartoon of the three. It's only readable at 32px and up, so it suits titles and rewards, not lists.</p></div>
+<div class="ty"><span class="tag old">Current</span><div class="d" style="font-family:Syne;font-weight:700">Clean the gutter on Ring Road</div><div class="n" style="font-family:Syne;font-weight:700">+60 pts · GHS 12.40</div><p style="font-family:'DM Sans'">Syne with DM Sans. Distinctive and editorial, but wide and cool. It reads as a design studio rather than a game.</p></div>
+</div>
+
+<h3 style="margin-top:34px;font-size:24px">Everything else the system needs</h3>
+<div class="mech">
+<div class="card"><h3>Icons</h3><p>Keep Hugeicons for the interface: it's installed and has a rounded stroke style that fits. Game objects (badges, quest types, coins, tiers) get their own filled, illustrated set in the palette above, drawn as SVG. That replaces the emoji in <code>badge_definitions</code>.</p></div>
+<div class="card"><h3>Character</h3><p>Mobbin found anthropomorphism is one of the four strongest levers, and Coliba and Finch show it works for this kind of cause. I'd propose exploring a Tankas mascot that reacts to the neighbourhood getting cleaner. It should cheer people on, never guilt them.</p></div>
+<div class="card"><h3>Shape and depth</h3><p>Big radii (16 to 24px), chunky buttons with a solid 4px bottom edge that presses down, and cards that look like objects you could pick up. Flat colour fields instead of soft shadows, which also keeps it fast on cheap phones.</p></div>
+<div class="card"><h3>Motion and sound</h3><p>One celebration language: confetti and a coin count-up for money, a badge flip for achievements, a streak flame for momentum. Each runs under 1.2 seconds, uses transforms only, and is off under reduced motion. Haptics on rewards where the phone supports them.</p></div>
+<div class="card"><h3>Voice</h3><p>Encouraging and local, never guilt-tripping. "Commit to cleaning your block this week" rather than "Don't lose your streak!". The glossary's words stay: Warrior, Issue, Cleanup Group, Collector.</p></div>
+<div class="card"><h3>Mechanics to design for</h3><p>Weekly streak with a team streak, daily and weekly quests, a 7-stamp breakthrough, levels above the three tiers, weekly leagues by neighbourhood, kudos, a post-cleanup recap, and a wallet that's always exact.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="decide" style="background:var(--soft)">
+<div class="wrap">
+<h2>Five decisions before we draw the design system</h2>
+<ol class="dec">
+<li><b>Palette:</b> "keep the green, add the cedi" as above, or the kente-inspired alternative?</li>
+<li><b>Type:</b> Fredoka with Nunito (recommended), Nunito alone, or Baloo 2 with Nunito?</li>
+<li><b>Mascot:</b> explore a character, or keep Tankas character-free and let the badges and art carry the personality?</li>
+<li><b>Backend scope:</b> quests, weekly and team streaks, and levels above gold all need API changes in <code>tankas_api</code>. Should the design include them now and we spec the endpoints, or should it stick to what the API already supports?</li>
+<li><b>Format:</b> I couldn't find the Sanctuary design system among your artifacts. Can you share its link? Otherwise I'll build Tankas as a Design System artifact: tokens across light and dark, type scale, components with live previews, guidelines and assets.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://mobbin.com/blog/streaks-are-about-losing-a-study-of-859-streak-designs">Mobbin: Streaks are about losing, a study of 859 streak designs</a></li>
+<li><a href="https://mobbin.com/blog/the-long-onboarding-a-study-of-1-460-flows">Mobbin: 1,460 app onboarding flows</a></li>
+<li><a href="https://mobbin.com/blog/what-good-dashboard-design-looks-like">Mobbin: What good dashboard design looks like, 2,108 dashboards</a></li>
+<li><a href="https://mobbin.com/blog/best-mobbin-alternatives">Mobbin: Best Mobbin alternatives (Refero, Page Flows, ScreensDesign)</a></li>
+<li><a href="https://www.creativebloq.com/news/feather-bold">Creative Bloq: Duolingo's Feather Bold typeface</a></li>
+<li><a href="https://design.duolingo.com/identity/color">Duolingo design: colour</a> (not reachable from this session; details came via search)</li>
+<li><a href="https://ixd.prattsi.org/2026/02/design-critique-finch-self-care-pet-ios-app/">Pratt IxD: Finch design critique</a></li>
+<li><a href="https://www.deconstructoroffun.com/blog/x0hd2ssr80y5n7gv0w967pg7hwd7tl">Deconstructor of Fun: Finch's gamified widgets</a></li>
+<li><a href="https://boxesandarrows.com/how-to-use-gamification-in-mobile-apps-a-case-study">Boxes and Arrows: Forest gamification case study</a></li>
+<li><a href="https://nianticlabs.com/blog/mardevupdate-research/">Niantic: designing Pokémon GO research tasks</a></li>
+<li><a href="https://ixd.prattsi.org/2025/09/design-critique-strava-ios-app-2/">Pratt IxD: Strava design critique</a></li>
+<li><a href="https://www.utupub.fi/handle/11111/20016">University of Turku: gamification and pressure in running apps</a></li>
+<li><a href="https://www.weforum.org/stories/2018/01/this-app-is-turning-cleaning-the-planet-into-a-game">WEF: Litterati turns cleaning into a game</a></li>
+<li><a href="https://en.reset.org/cash-for-trash-the-app-entering-you-into-a-lottery-every-time-you-bin-litter/">RESET: LitterLotto</a></li>
+<li><a href="https://www.gsma.com/mobilefordevelopment/wp-content/uploads/2019/11/Coliba-Using-mobile-to-create-a-formalised-plastic-recycling-economy-in-Africa.pdf">GSMA: Coliba case study</a></li>
+<li><a href="https://www.gsma.com/mobilefordevelopment/blog/five-key-insights-from-user-centred-evaluation-and-design-thinking-sprint-of-a-recycling-start-up-in-cote-divoire/">GSMA: five insights from evaluating Coliba</a></li>
+<li><a href="https://disrupt-africa.com/2016/08/coliba-piloting-waste-management-app-in-ghana/">Disrupt Africa: Coliba pilots in Ghana</a></li>
+<li><a href="https://www.slideshare.net/CGAP/smartphones-mobile-money-principles-for-uiux-design-10">CGAP: mobile money UI/UX principles</a></li>
+<li><a href="https://www.fastcompany.com/3063234/4-ui-design-lessons-for-underserved-markets">Fast Company: UI lessons for underserved markets (Branch)</a></li>
+<li><a href="https://uxdesign.cc/5-reasons-why-our-apps-fail-in-some-african-countries-a331ff7934c6">UX Collective: why apps fail in some African countries</a></li>
+<li><a href="https://uxplanet.org/stay-play-save-best-practices-for-gamification-in-fintech-594aa1a801a9">UX Planet: gamification in fintech</a></li>
+<li><a href="https://www.ucdavis.edu/curiosity/news/game-over-how-customers-respond-when-mobile-banking-app-rewards-go-dark">UC Davis: when banking app rewards go dark</a></li>
+<li><a href="https://muz.li/blog/best-free-google-fonts-for-2026/">Muzli: best free Google Fonts for 2026</a></li>
+</ul>
+<p class="note">Also drawn from: <code>kofimuad/tankas-web</code> (DESIGN-SPEC.md, globals.css, lib/design.ts) and <code>Tankas-App/tankas_api</code> (points_calculator.py, payment_service.py, collection_service.py, point_service.py). Not reachable from this session: Mobbin's logged-in screen library, Refero, Page Flows, and design.duolingo.com.</p>
+</div>
+</section>
+</body>
+</html>
