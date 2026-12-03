@@ -709,3 +709,33 @@ export const clearTokens = () => {
 };
 
 export const getToken = () => Cookies.get("tankas_token");
+
+// ---------------------------------------------------------------------------
+// Server-side reads for link previews (generateMetadata, opengraph-image).
+// Plain fetch with no cookies or redirects: these run on the server for
+// crawlers like WhatsApp, so they must never throw. A failed read returns
+// null and the preview falls back to the site-wide card.
+// ---------------------------------------------------------------------------
+
+async function publicGet<T>(path: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${BASE_URL}/api${path}`, {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const body = await res.json();
+    return (body?.data ?? body) as T;
+  } catch {
+    return null;
+  }
+}
+
+export const previewApi = {
+  getIssue: async (id: string): Promise<Issue | null> => {
+    const raw = await publicGet<Record<string, unknown>>(`/issues/${encodeURIComponent(id)}`);
+    return raw && raw.title ? normalizeIssue(raw) : null;
+  },
+  getWarrior: (userId: string) =>
+    publicGet<Warrior>(`/warriors/${encodeURIComponent(userId)}`),
+};
