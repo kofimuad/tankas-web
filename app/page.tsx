@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Do I need to sign up to look around?",
-    a: "No. Browse the map and open quests first. You only need an account to report or join.",
+    a: "No. The quests open right now are on this page. You need a free account to open the full map, report a spot or join a cleanup.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function LandingPage() {
     queryKey: ["public-stats"],
     queryFn: publicApi.getStats,
   });
-  const { data: issues = [] } = useQuery({
+  const { data: issues = [], isPending: issuesLoading } = useQuery({
     queryKey: ["public-events"],
     queryFn: () => issuesApi.getAll(),
   });
@@ -223,7 +223,8 @@ export default function LandingPage() {
         )}
 
         {/* 5. Live map */}
-        {issues.length > 0 && (
+        {/* Always rendered, so the "See the map" and nav links always land here. */}
+        {(
           <section id="map" className="mx-auto max-w-6xl scroll-mt-6 px-5 pt-20 sm:px-6 lg:pt-24">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -241,14 +242,31 @@ export default function LandingPage() {
             </div>
             <div className="flex flex-wrap gap-4">
               <div className="min-w-0 flex-[1.6_1_420px]">
-                <IssueMap issues={issues} />
+                {issuesLoading ? (
+                  <div className="skeleton h-[300px] rounded-xl sm:h-[420px]" />
+                ) : (
+                  <IssueMap issues={issues} />
+                )}
               </div>
               <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5">
-                {(openIssues.length ? openIssues : issues).slice(0, 3).map((issue) => (
-                  <IssueRow key={issue.id} issue={issue} />
-                ))}
+                {issuesLoading
+                  ? [0, 1, 2].map((i) => <div key={i} className="skeleton h-[92px] rounded-lg" />)
+                  : (openIssues.length ? openIssues : issues).slice(0, 3).map((issue) => (
+                      <IssueRow key={issue.id} issue={issue} />
+                    ))}
+                {!issuesLoading && issues.length === 0 && (
+                  <div className="tk-card flex flex-col items-start gap-3 p-5">
+                    <p className="font-display text-lg font-semibold text-ink">No open quests right now</p>
+                    <p className="text-sm font-bold text-ink-muted">
+                      Spotted rubbish near you? Report it and it becomes the next quest.
+                    </p>
+                    <Link href="/signup" className="tk-btn tk-btn-sm tk-btn-leaf">
+                      Report a spot
+                    </Link>
+                  </div>
+                )}
                 <p className="mt-1 text-sm font-bold text-ink-muted">
-                  You can browse the map before you sign up.
+                  Log in to see quests near you on the full map.
                 </p>
               </div>
             </div>

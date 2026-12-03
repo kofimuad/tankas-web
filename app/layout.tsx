@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { AuthProvider } from "@/lib/auth-context";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -34,15 +35,29 @@ export const viewport = {
 
 export const metadata: Metadata = {
   // Link previews need absolute image URLs; Next builds them from this.
-  metadataBase: new URL("https://tankas.me"),
-  title: "Tankas — Snap. Clean. Earn.",
-  description:
-    "Ghana's environmental cleanup coordination platform. Report issues, volunteer for cleanups, and earn rewards.",
-  keywords: ["ghana", "environment", "cleanup", "volunteer", "tankas"],
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: ["ghana", "accra", "cleanup", "recycling", "momo", "volunteer", "tankas"],
+  // WhatsApp, iMessage, Slack, Facebook and LinkedIn read these; the image
+  // comes from app/opengraph-image.tsx (and per-issue / per-Warrior images).
   openGraph: {
-    title: "Tankas — Snap. Clean. Earn.",
-    description: "Ghana's environmental cleanup coordination platform.",
     type: "website",
+    siteName: SITE_NAME,
+    locale: "en_GH",
+    url: "/",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+  },
+  // X falls back to og:image for the picture.
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
   },
 };
 
