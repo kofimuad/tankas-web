@@ -69,6 +69,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // Page-to-page navigation stays instant; only in-page anchors glide.
+      data-scroll-behavior="smooth"
       className={`${fredoka.variable} ${nunito.variable}`}
       suppressHydrationWarning
     >

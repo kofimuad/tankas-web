@@ -221,6 +221,12 @@
 }
 
 @layer base {
+  /* In-page links (the landing nav, "See the map") glide instead of jumping.
+     The reduced-motion rule below turns this back off. */
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     border-color: var(--border);
   }
@@ -368,6 +374,15 @@
   @keyframes tk-pop {
     from { transform: scale(0.6); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
+  }
+
+  /* A tab icon bouncing as it becomes active: a smaller cousin of tk-pop. */
+  .tk-tab-pop {
+    animation: tk-tab-pop 420ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  @keyframes tk-tab-pop {
+    0% { transform: scale(0.82) translateY(2px); }
+    100% { transform: scale(1) translateY(0); }
   }
 
   /* Tabular figures keep points/kg/rank from jittering as they update. */

@@ -7,6 +7,7 @@ import { BeforeAfter } from "@/components/landing/before-after";
 import { HeroPhone } from "@/components/landing/hero-phone";
 import { IssueMap } from "@/components/landing/issue-map";
 import { RewardsCalculator } from "@/components/landing/rewards-calculator";
+import { SectionNav } from "@/components/landing/section-nav";
 import { Logo, LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Icon } from "@/components/ui/icon";
@@ -15,7 +16,7 @@ import { STATUS, TIER, formatKg, initials } from "@/lib/design";
 import { CLEANUP_SHOWCASE, TESTIMONIALS } from "@/lib/landing-content";
 import { cn } from "@/lib/utils";
 
-const NAV = [
+const NAV: { href: `#${string}`; label: string }[] = [
   { href: "#how", label: "How it works" },
   { href: "#rewards", label: "Rewards" },
   { href: "#map", label: "Map" },
@@ -77,18 +78,13 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-canvas">
       {/* 1. Hero */}
-      <div className="overflow-hidden bg-forest text-on-forest">
+      {/* Sticky so the section links (and their highlight) stay in reach. */}
+      <div className="sticky top-0 z-40 bg-forest/95 text-on-forest backdrop-blur-md">
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link href="/" aria-label="Tankas home" className="shrink-0">
             <Logo size={34} />
           </Link>
-          <nav aria-label="Sections" className="hidden items-center gap-6 text-[15px] font-extrabold md:flex">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="text-on-forest-muted transition-colors hover:text-on-forest">
-                {n.label}
-              </a>
-            ))}
-          </nav>
+          <SectionNav items={NAV} />
           <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle className="hidden border-white/15 bg-white/10 text-on-forest hover:bg-white/15 sm:grid" />
             <Link href="/login" className="tk-btn tk-btn-sm tk-btn-on-dark hidden min-[380px]:inline-flex">
@@ -99,8 +95,10 @@ export default function LandingPage() {
             </Link>
           </div>
         </header>
+      </div>
+      <div className="overflow-hidden bg-forest text-on-forest">
 
-        <section className="mx-auto flex max-w-6xl flex-wrap items-end gap-12 px-5 pt-8 sm:px-6 lg:pt-12">
+        <section className="mx-auto flex max-w-6xl flex-wrap items-end gap-12 px-5 pt-4 sm:px-6 lg:pt-8">
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5 pb-4 lg:pb-20">
             <h1 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.02em]">
               Clean your street.
@@ -157,7 +155,7 @@ export default function LandingPage() {
         )}
 
         {/* 3. How it works */}
-        <section id="how" className="mx-auto max-w-6xl scroll-mt-6 px-5 pt-20 sm:px-6 lg:pt-24">
+        <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-20 sm:px-6 lg:pt-24">
           <Eyebrow>How it works</Eyebrow>
           <SectionTitle className="mb-8">Three steps. Points at every one.</SectionTitle>
           <ol className="grid gap-4 md:grid-cols-3">
@@ -225,7 +223,7 @@ export default function LandingPage() {
         {/* 5. Live map */}
         {/* Always rendered, so the "See the map" and nav links always land here. */}
         {(
-          <section id="map" className="mx-auto max-w-6xl scroll-mt-6 px-5 pt-20 sm:px-6 lg:pt-24">
+          <section id="map" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-20 sm:px-6 lg:pt-24">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <Eyebrow>Live on the map</Eyebrow>
@@ -274,7 +272,7 @@ export default function LandingPage() {
         )}
 
         {/* 6. Rewards */}
-        <section id="rewards" className="mx-auto max-w-6xl scroll-mt-6 px-5 pt-20 sm:px-6 lg:pt-24">
+        <section id="rewards" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-20 sm:px-6 lg:pt-24">
           <Eyebrow money>Rewards</Eyebrow>
           <SectionTitle className="mb-7">See what your work is worth</SectionTitle>
           <RewardsCalculator />
@@ -310,7 +308,7 @@ export default function LandingPage() {
         )}
 
         {/* 8. FAQ */}
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-6 px-5 pt-20 lg:pt-24">
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-5 pt-20 lg:pt-24">
           <SectionTitle className="mb-6 text-center">Questions people ask</SectionTitle>
           <div className="flex flex-col gap-2.5">
             {FAQ.map((f) => (

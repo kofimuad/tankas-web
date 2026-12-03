@@ -75,16 +75,21 @@ export function AppSidebar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-extrabold transition-colors",
+                    "group flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] font-extrabold transition-[color,background-color,transform] duration-200 active:scale-[0.97]",
                     active
                       ? "bg-leaf-soft text-leaf-ink"
                       : "text-ink-muted hover:bg-surface-2 hover:text-ink",
                   )}
                 >
-                  <Icon
-                    name={item.icon}
-                    size={20}
-                  />
+                  <span
+                    key={active ? "on" : "off"}
+                    className={cn(
+                      "flex transition-transform duration-200",
+                      active ? "tk-tab-pop" : "group-hover:translate-x-0.5",
+                    )}
+                  >
+                    <Icon name={item.icon} size={20} />
+                  </span>
                   {item.label}
                 </Link>
               );
