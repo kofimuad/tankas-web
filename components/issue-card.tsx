@@ -13,6 +13,7 @@ import {
 import type { Issue } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
+/** The quest card: photo, state, title, then what you earn for doing it. */
 export function IssueCard({
   issue,
   distanceKm,
@@ -31,7 +32,7 @@ export function IssueCard({
     <Link
       href={`/issues/${issue.id}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-primary-ink/40",
+        "tk-card group flex flex-col overflow-hidden transition-[border-color,transform] hover:border-leaf-edge active:translate-y-px",
         className,
       )}
     >
@@ -46,33 +47,33 @@ export function IssueCard({
           />
         ) : (
           <span className="grid size-full place-items-center">
-            <Icon name="leaf" size={26} className="text-ink-muted" />
+            <Icon name="leaf" size={28} className="text-ink-muted" />
           </span>
         )}
       </div>
 
-      <div className="flex flex-col gap-2.5 p-3.5">
+      <div className="flex flex-col gap-2 p-3.5">
         <div className="flex flex-wrap gap-1.5">
           <Pill label={status.label} {...pick(status)} />
-          <Pill label={priority.label} {...pick(priority)} />
+          <Pill label={`${priority.label} priority`} {...pick(priority)} />
           {difficulty && <Pill label={difficulty.label} {...pick(difficulty)} />}
         </div>
 
-        <h3 className="font-display text-base font-semibold leading-tight text-ink">
+        <h3 className="font-display text-[17px] font-semibold leading-[22px] text-ink">
           {issue.title}
         </h3>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5">
+          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-leaf-soft px-2.5 py-1.5 text-sm font-extrabold leading-none text-leaf-ink">
+            <Icon name="zap" size={14} />
+            +{issue.points_assigned} pts
+          </span>
           {distanceKm !== undefined && (
-            <span className="flex items-center gap-1 text-xs text-ink-muted">
-              <Icon name="pin" size={13} />
-              {distanceKm.toFixed(1)} km away
+            <span className="ml-auto flex items-center gap-1 text-sm font-bold text-ink-muted">
+              <Icon name="pin" size={15} />
+              {distanceKm.toFixed(1)} km
             </span>
           )}
-          <span className="ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary-soft px-2 py-[3px] text-xs font-semibold text-primary-ink">
-            <Icon name="zap" size={12} />
-            {issue.points_assigned} pts
-          </span>
         </div>
       </div>
     </Link>

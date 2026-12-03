@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 
-// Self-hosted by next/font, so no request leaves for fonts.googleapis.com and
-// there is no swap-in flash. Both families are variable — no weight list needed.
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
+// Fredoka (display, numbers) and Nunito (text) are variable fonts shipped in
+// app/fonts, so builds need no network and there is no swap-in flash. OFL.
+const fredoka = localFont({
+  src: "./fonts/Fredoka-Variable.woff2",
+  weight: "300 700",
+  variable: "--font-fredoka",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
+const nunito = localFont({
+  src: "./fonts/Nunito-Variable.woff2",
+  weight: "200 1000",
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -25,8 +27,8 @@ export const viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f9f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b120e" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f8f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1510" },
   ],
 };
 
@@ -52,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${dmSans.variable}`}
+      className={`${fredoka.variable} ${nunito.variable}`}
       suppressHydrationWarning
     >
       <body>

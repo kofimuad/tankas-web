@@ -7,6 +7,8 @@ import Link from "next/link";
 import "leaflet/dist/leaflet.css";
 import type { Issue } from "@/lib/api";
 import { STATUS, type IssueStatus } from "@/lib/design";
+import { ICONS } from "@/components/ui/icon-data";
+import type { IconName } from "@/components/ui/icon";
 
 /**
  * Leaflet touches `window` at import time, so this module must only ever be
@@ -23,35 +25,49 @@ function cssVar(name: string, fallback: string) {
   return v || fallback;
 }
 
-const STATUS_VAR: Record<string, string> = {
-  open: "--status-open",
-  pending_review: "--status-review",
-  resolved: "--status-resolved",
-  rejected: "--status-rejected",
+// Pin colour follows what the spot needs: urgent ones burn ember, open ones are
+// leaf, ones waiting on review are gold, and cleared ones turn lagoon.
+const PIN_VARS: Record<string, [fill: string, edge: string, on: string]> = {
+  high: ["--ember", "--ember-edge", "--on-ember"],
+  open: ["--leaf", "--leaf-edge", "--on-leaf"],
+  pending_review: ["--gold", "--gold-edge", "--on-gold"],
+  resolved: ["--lagoon", "--lagoon-ink", "--on-lagoon"],
+  rejected: ["--border-strong", "--ink-muted", "--surface"],
 };
+
+const svgBody = (name: IconName) =>
+  ICONS[name]
+    .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${v}"`).join(" ")}/>`)
+    .join("");
 
 /**
  * A `divIcon` rather than Leaflet's default PNG marker: the bundled icon URLs
- * break under bundlers, and this lets each pin carry its status colour.
+ * break under bundlers, and this lets each pin carry its state colour.
  */
-function pin(status: string) {
-  const color = cssVar(STATUS_VAR[status] ?? "--status-open", "#0f9d4f");
+function pin(issue: Issue) {
+  const key = issue.status === "open" && issue.priority === "high" ? "high" : issue.status;
+  const [f, e, o] = PIN_VARS[key] ?? PIN_VARS.open;
+  const fill = cssVar(f, "#38e07b");
+  const edge = cssVar(e, "#1fa859");
+  const on = cssVar(o, "#06110a");
+  const ring = cssVar("--surface", "#ffffff");
+  const icon: IconName = issue.status === "resolved" ? "check-plain" : key === "high" ? "drain" : "bin";
   return L.divIcon({
     className: "",
-    iconSize: [26, 26],
-    iconAnchor: [13, 26],
-    popupAnchor: [0, -24],
-    html: `<span style="display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${color};box-shadow:0 2px 6px rgb(0 0 0 / .3);border:2px solid #fff"></span>`,
+    iconSize: [40, 44],
+    iconAnchor: [20, 22],
+    popupAnchor: [0, -22],
+    html: `<span style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:${fill};border:3px solid ${ring};box-shadow:0 3px 0 ${edge}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${on}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${svgBody(icon)}</svg></span>`,
   });
 }
 
 function meIcon() {
-  const color = cssVar("--primary", "#38e07b");
+  const color = cssVar("--lagoon", "#2da8ff");
   return L.divIcon({
     className: "",
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
-    html: `<span style="display:block;width:16px;height:16px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 0 0 4px ${color}55"></span>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+    html: `<span style="display:block;width:18px;height:18px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 0 0 8px ${color}40"></span>`,
   });
 }
 
@@ -105,21 +121,21 @@ export default function IssuesMap({
           <Marker
             key={issue.id}
             position={[issue.latitude, issue.longitude]}
-            icon={pin(issue.status)}
+            icon={pin(issue)}
           >
             <Popup>
               <span className="block max-w-52 font-sans">
-                <span className="block text-[13px] font-semibold text-neutral-900">
+                <span className="block font-display text-[15px] font-semibold text-neutral-900">
                   {issue.title}
                 </span>
-                <span className="mt-0.5 block text-[11px] text-neutral-500">
+                <span className="mt-0.5 block text-xs font-bold text-neutral-500">
                   {swatch?.label ?? issue.status} · {issue.points_assigned} pts
                 </span>
                 <Link
                   href={`/issues/${issue.id}`}
-                  className="mt-1.5 inline-block text-[11px] font-semibold text-emerald-700 underline"
+                  className="mt-1.5 inline-block text-xs font-extrabold text-[#0a7a3c] underline"
                 >
-                  View issue
+                  Open quest
                 </Link>
               </span>
             </Popup>

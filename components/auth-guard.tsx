@@ -18,7 +18,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-canvas">
         <div className="flex flex-col items-center gap-4">
-          <div className="size-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <div className="size-10 animate-spin rounded-full border-2 border-leaf border-t-transparent" />
           <p className="text-sm text-ink-muted">Loading…</p>
         </div>
       </div>

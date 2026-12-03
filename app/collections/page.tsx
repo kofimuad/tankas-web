@@ -52,10 +52,10 @@ function CollectionsContent() {
     <div className="mx-auto w-full max-w-2xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-[26px] font-bold text-ink">
+          <h1 className="font-display text-[26px] font-semibold text-ink">
             Collections
           </h1>
-          <p className="text-xs text-ink-muted">
+          <p className="text-sm font-semibold text-ink-muted">
             Take collected waste to a registered depot to earn points.
           </p>
         </div>
@@ -97,7 +97,7 @@ function CollectionsContent() {
           destinations.map((d) => (
             <div
               key={d.id}
-              className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3.5"
+              className="flex items-center gap-3 tk-card p-3.5"
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-md bg-surface-2">
                 <Icon name="warehouse" size={19} className="text-ink" />
@@ -106,25 +106,25 @@ function CollectionsContent() {
                 <p className="truncate text-sm font-semibold text-ink">
                   {d.name}
                 </p>
-                <p className="truncate text-[11px] text-ink-muted">
+                <p className="truncate text-sm font-semibold text-ink-muted">
                   {d.address}
                 </p>
                 {d.operating_hours && (
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-muted">
+                  <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold text-ink-muted">
                     <Icon name="clock" size={11} />
                     {d.operating_hours}
                   </p>
                 )}
               </div>
               {d.distance_km !== undefined && (
-                <span className="shrink-0 rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-semibold text-primary-ink">
+                <span className="shrink-0 rounded-full bg-leaf-soft px-2.5 py-1 text-xs font-extrabold text-leaf-ink">
                   {d.distance_km.toFixed(1)} km
                 </span>
               )}
             </div>
           ))
         ) : (
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-12 text-center">
+          <div className="flex flex-col items-center gap-2 tk-card px-6 py-12 text-center">
             <Icon name="warehouse" size={26} className="text-ink-muted" />
             <p className="text-sm text-ink-muted">
               No registered drop-off points within 15 km.
@@ -133,8 +133,8 @@ function CollectionsContent() {
         )}
       </section>
 
-      <section className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4">
-        <Icon name="recycle" size={20} className="mt-0.5 shrink-0 text-primary-ink" />
+      <section className="flex items-start gap-3 tk-card p-4">
+        <Icon name="recycle" size={20} className="mt-0.5 shrink-0 text-leaf-ink" />
         <div className="flex-1 space-y-1">
           <p className="text-sm font-semibold text-ink">
             Start a collection from an issue
@@ -146,7 +146,7 @@ function CollectionsContent() {
           </p>
           <Link
             href="/issues"
-            className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-primary-ink"
+            className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-leaf-ink"
           >
             Browse issues
             <Icon name="forward" size={13} />

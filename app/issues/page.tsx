@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { AuthGuard } from "@/components/auth-guard";
 import { AppShell } from "@/components/app-shell";
 import { IssueCard } from "@/components/issue-card";
 import { Icon } from "@/components/ui/icon";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { EmptyCard, PageHeader, ViewToggle } from "@/components/ui/page-header";
 import { issuesApi, type Issue } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -45,34 +44,21 @@ function IssuesContent() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
-      <header className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="font-display text-[26px] font-bold text-ink">Issues</h1>
-          <p className="text-xs text-ink-muted">
-            {filtered.length} issue{filtered.length === 1 ? "" : "s"} found
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/map"
-            aria-label="View issues on a map"
-            className="grid size-10 place-items-center rounded-full border border-border bg-surface text-ink transition-colors hover:bg-surface-2"
-          >
-            <Icon name="map" size={18} />
-          </Link>
-          <div className="lg:hidden">
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        title="Quests near you"
+        subtitle={`${filtered.length} quest${filtered.length === 1 ? "" : "s"} found`}
+        actions={<ViewToggle current="list" />}
+      />
 
-      <label className="flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-3">
-        <Icon name="search" size={17} className="shrink-0 text-ink-muted" />
+      <label className="flex h-[52px] items-center gap-2.5 rounded-full border-2 border-border bg-surface px-4 focus-within:border-leaf-edge">
+        <Icon name="search" size={20} className="shrink-0 text-ink-muted" />
         <input
+          type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search issues…"
-          className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+          placeholder="Search streets, markets, beaches"
+          aria-label="Search quests"
+          className="min-w-0 flex-1 bg-transparent text-base font-semibold text-ink outline-none placeholder:font-medium placeholder:text-ink-muted"
         />
       </label>
 
@@ -90,10 +76,10 @@ function IssuesContent() {
               aria-selected={active}
               onClick={() => setStatus(f.key)}
               className={cn(
-                "shrink-0 rounded-full px-3.5 py-2 text-xs transition-colors",
+                "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-extrabold transition-colors",
                 active
-                  ? "bg-primary font-semibold text-on-primary"
-                  : "border border-border bg-surface font-medium text-ink-muted hover:text-ink",
+                  ? "bg-leaf-soft text-leaf-ink"
+                  : "bg-surface-2 text-ink-muted hover:text-ink",
               )}
             >
               {f.label}
@@ -115,12 +101,7 @@ function IssuesContent() {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-16 text-center">
-          <Icon name="search" size={28} className="text-ink-muted" />
-          <p className="text-sm text-ink-muted">
-            No issues match these filters.
-          </p>
-        </div>
+        <EmptyCard icon="search">No quests match these filters.</EmptyCard>
       )}
     </div>
   );

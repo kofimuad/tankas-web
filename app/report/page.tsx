@@ -7,9 +7,9 @@ import { toast } from "sonner";
 import { AuthGuard } from "@/components/auth-guard";
 import { AppShell } from "@/components/app-shell";
 import { Icon } from "@/components/ui/icon";
+import { RoundButton } from "@/components/ui/page-header";
 import { issuesApi } from "@/lib/api";
 import { PRIORITY, type Priority } from "@/lib/design";
-import { cn } from "@/lib/utils";
 
 const MAX_BYTES = 10 * 1024 * 1024; // Matches the API's 10 MB cap.
 const PRIORITIES: Priority[] = ["low", "medium", "high"];
@@ -100,18 +100,15 @@ function ReportContent() {
       onSubmit={submit}
       className="mx-auto w-full max-w-2xl space-y-5 px-4 py-4 lg:px-8 lg:py-7"
     >
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          aria-label="Go back"
-          className="grid size-9.5 place-items-center rounded-full border border-border bg-surface text-ink"
-        >
-          <Icon name="close" size={18} />
-        </button>
-        <h1 className="font-display text-xl font-bold text-ink">
-          Report an issue
+      <header className="flex items-center justify-between gap-3">
+        <RoundButton onClick={() => router.back()} label="Go back" icon="back" />
+        <h1 className="font-display text-[17px] font-semibold text-ink lg:text-[26px]">
+          Report a spot
         </h1>
+        <span className="flex items-center gap-1 rounded-full bg-leaf-soft px-2.5 py-1.5 text-sm font-extrabold text-leaf-ink">
+          <Icon name="zap" size={14} />
+          +15
+        </span>
       </header>
 
       <input
@@ -124,14 +121,15 @@ function ReportContent() {
       />
 
       {preview ? (
-        <div className="relative h-50 overflow-hidden rounded-lg bg-surface-2">
+        <div className="relative h-[260px] overflow-hidden rounded-lg bg-surface-2">
+          <span aria-hidden className="pointer-events-none absolute inset-4 z-10 rounded-md [background:linear-gradient(var(--leaf),var(--leaf))_top_left/28px_4px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_top_left/4px_28px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_top_right/28px_4px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_top_right/4px_28px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_bottom_left/28px_4px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_bottom_left/4px_28px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_bottom_right/28px_4px_no-repeat,linear-gradient(var(--leaf),var(--leaf))_bottom_right/4px_28px_no-repeat]" />
           <Image src={preview} alt="" fill className="object-cover" unoptimized />
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="glass absolute bottom-3.5 left-3.5 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-ink"
+            className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-sm font-extrabold text-ink shadow-float"
           >
-            <Icon name="camera" size={14} />
+            <Icon name="camera" size={16} />
             Retake
           </button>
         </div>
@@ -139,23 +137,25 @@ function ReportContent() {
         <button
           type="button"
           onClick={() => fileInput.current?.click()}
-          className="flex h-50 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface transition-colors hover:border-primary-ink/50"
+          className="flex h-[260px] w-full flex-col items-center justify-center gap-2.5 rounded-lg border-2 border-dashed border-leaf-edge bg-leaf-soft transition-colors hover:bg-leaf-soft/70"
         >
-          <Icon name="camera" size={28} className="text-primary-ink" />
-          <span className="text-sm font-semibold text-ink">Take a photo</span>
-          <span className="text-xs text-ink-muted">JPG or PNG, up to 10 MB</span>
+          <span className="grid size-16 place-items-center rounded-full bg-leaf text-on-leaf shadow-[0_4px_0_var(--leaf-edge)]">
+            <Icon name="camera" size={30} />
+          </span>
+          <span className="font-display text-[17px] font-semibold text-ink">Take a photo</span>
+          <span className="text-sm font-semibold text-ink-muted">AI reads the waste, weight and location from it</span>
         </button>
       )}
 
-      <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3">
-        <span className="grid size-13 shrink-0 place-items-center rounded-sm bg-surface-2">
-          <Icon name="pin" size={20} className="text-primary-ink" />
+      <div className="tk-card flex items-center gap-3 p-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-md bg-lagoon-soft">
+          <Icon name="pin" size={22} className="text-lagoon-ink" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-semibold text-ink">
+          <p className="text-base font-extrabold text-ink">
             {gps === "ready" ? "Location captured" : "Location required"}
           </p>
-          <p className="truncate text-[11px] text-ink-muted">
+          <p className="truncate text-sm font-semibold text-ink-muted">
             {gps === "ready"
               ? `${Number(coords.lat).toFixed(4)}, ${Number(coords.lng).toFixed(4)}`
               : gps === "denied"
@@ -167,7 +167,7 @@ function ReportContent() {
           type="button"
           onClick={locate}
           disabled={gps === "locating"}
-          className="shrink-0 rounded-full bg-primary-soft px-3 py-1.5 text-[11px] font-semibold text-primary-ink disabled:opacity-60"
+          className="shrink-0 rounded-full bg-leaf-soft px-3.5 py-2 text-sm font-extrabold text-leaf-ink disabled:opacity-60"
         >
           {gps === "locating"
             ? "Locating…"
@@ -177,30 +177,30 @@ function ReportContent() {
         </button>
       </div>
 
-      <Field label="TITLE">
+      <Field label="Title">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="e.g. Overflowing bins at Circle station"
-          className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+          className="w-full bg-transparent text-base font-semibold text-ink outline-none placeholder:font-medium placeholder:text-ink-muted"
         />
       </Field>
 
-      <Field label="DESCRIPTION">
+      <Field label="Anything else?">
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
           placeholder="Describe access, scale and what equipment is needed…"
-          className="w-full resize-none bg-transparent text-sm leading-relaxed text-ink outline-none placeholder:text-ink-muted"
+          className="w-full resize-none bg-transparent py-3 text-base font-semibold leading-relaxed text-ink outline-none placeholder:font-medium placeholder:text-ink-muted"
         />
       </Field>
 
       <fieldset className="space-y-2">
-        <legend className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-          PRIORITY
+        <legend className="text-sm font-extrabold text-ink">
+          How urgent is it?
         </legend>
-        <div className="flex gap-2">
+        <div className="tk-seg">
           {PRIORITIES.map((p) => {
             const active = priority === p;
             return (
@@ -209,12 +209,7 @@ function ReportContent() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setPriority(p)}
-                className={cn(
-                  "flex-1 rounded-md border py-2.5 text-xs font-semibold capitalize transition-colors",
-                  active
-                    ? "border-primary bg-primary-soft text-primary-ink"
-                    : "border-border bg-surface text-ink-muted hover:text-ink",
-                )}
+                className="capitalize"
               >
                 {PRIORITY[p].label}
               </button>
@@ -225,8 +220,8 @@ function ReportContent() {
 
       {/* Difficulty and points are derived server-side from the photo analysis;
           a moderator can reclassify afterwards. */}
-      <p className="flex items-start gap-2.5 rounded-md bg-surface-2 p-3 text-xs leading-relaxed text-ink-muted">
-        <Icon name="scan" size={15} className="mt-px shrink-0" />
+      <p className="flex items-start gap-2.5 rounded-md bg-grape-soft p-3.5 text-sm font-semibold leading-relaxed text-grape-ink">
+        <Icon name="ai" size={20} className="shrink-0" />
         Difficulty and points are set automatically from your photo, then
         confirmed by a moderator.
       </p>
@@ -234,10 +229,10 @@ function ReportContent() {
       <button
         type="submit"
         disabled={submitting}
-        className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="tk-btn tk-btn-leaf w-full"
       >
-        <Icon name="send" size={17} />
-        {submitting ? "Submitting…" : "Submit report"}
+        <Icon name="send" size={20} />
+        {submitting ? "Submitting…" : "Submit report · +15 pts"}
       </button>
     </form>
   );
@@ -252,10 +247,8 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-        {label}
-      </span>
-      <span className="rounded-md border border-border bg-surface px-3.5 py-3.5">
+      <span className="text-sm font-extrabold text-ink">{label}</span>
+      <span className="tk-field">
         {children}
       </span>
     </label>

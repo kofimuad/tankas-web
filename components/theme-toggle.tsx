@@ -18,12 +18,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label="Toggle colour theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className={cn(
-        "grid size-10 place-items-center rounded-full bg-surface-2 text-ink transition-colors hover:bg-border",
+        "grid size-11 place-items-center rounded-full border-2 border-border bg-surface text-ink transition-colors hover:bg-surface-2",
         className,
       )}
     >
-      <Icon name="moon" size={17} className="block dark:hidden" />
-      <Icon name="sun" size={17} className="hidden dark:block" />
+      <Icon name="moon" size={20} className="block dark:hidden" />
+      <Icon name="sun" size={20} className="hidden dark:block" />
     </button>
   );
 }

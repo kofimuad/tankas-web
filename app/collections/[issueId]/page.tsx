@@ -128,11 +128,11 @@ function SubmitCollection({ issueId }: { issueId: string }) {
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="grid size-9.5 place-items-center rounded-full border border-border bg-surface text-ink"
+          className="grid size-11 place-items-center rounded-full border-2 border-border bg-surface text-ink"
         >
           <Icon name="back" size={18} />
         </button>
-        <h1 className="font-display text-xl font-bold text-ink">
+        <h1 className="font-display text-[26px] font-semibold text-ink">
           Submit collection
         </h1>
       </header>
@@ -145,16 +145,16 @@ function SubmitCollection({ issueId }: { issueId: string }) {
                 className={cn(
                   "grid size-7 place-items-center rounded-full",
                   i <= stepIndex
-                    ? "bg-primary text-on-primary"
+                    ? "bg-leaf text-on-leaf"
                     : "bg-surface-2 text-ink-muted",
-                  i === stepIndex && "ring-[3px] ring-primary",
+                  i === stepIndex && "ring-[3px] ring-leaf",
                 )}
               >
                 <Icon name={i < stepIndex ? "check" : "flag"} size={14} />
               </span>
               <span
                 className={cn(
-                  "text-[11px]",
+                  "text-xs",
                   i === stepIndex
                     ? "font-semibold text-ink"
                     : "text-ink-muted",
@@ -167,7 +167,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
               <span
                 className={cn(
                   "mx-1 h-[3px] flex-1 rounded-full",
-                  i < stepIndex ? "bg-primary" : "bg-border",
+                  i < stepIndex ? "bg-leaf" : "bg-border",
                 )}
               />
             )}
@@ -176,7 +176,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
       </ol>
 
       {issue && (
-        <div className="flex items-center gap-2.5 rounded-md border border-border bg-surface p-2.5">
+        <div className="flex items-center gap-2.5 tk-card p-2.5">
           <span className="relative size-11 shrink-0 overflow-hidden rounded-sm bg-surface-2">
             {issue.picture_url && (
               <Image
@@ -189,10 +189,10 @@ function SubmitCollection({ issueId }: { issueId: string }) {
             )}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13px] font-semibold text-ink">
+            <span className="block truncate text-sm font-extrabold text-ink">
               {issue.title}
             </span>
-            <span className="block text-[11px] text-ink-muted">
+            <span className="block text-sm font-semibold text-ink-muted">
               {issue.points_assigned} pts · {issue.status}
             </span>
           </span>
@@ -204,7 +204,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
           type="button"
           onClick={start}
           disabled={busy}
-          className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary disabled:opacity-60"
+          className="tk-btn tk-btn-leaf w-full"
         >
           <Icon name="recycle" size={18} />
           {busy ? "Starting…" : "Start collecting"}
@@ -232,7 +232,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
               <button
                 type="button"
                 onClick={() => photoInput.current?.click()}
-                className="glass absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-ink"
+                className="glass absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold text-ink"
               >
                 <Icon name="camera" size={13} />
                 Retake
@@ -244,7 +244,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
               onClick={() => photoInput.current?.click()}
               className="flex h-42 w-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface"
             >
-              <Icon name="camera" size={26} className="text-primary-ink" />
+              <Icon name="camera" size={26} className="text-leaf-ink" />
               <span className="text-sm font-semibold text-ink">
                 Photograph what you collected
               </span>
@@ -252,10 +252,10 @@ function SubmitCollection({ issueId }: { issueId: string }) {
           )}
 
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
+            <p className="text-sm font-extrabold text-ink">
               QUANTITY COLLECTED
             </p>
-            <div className="flex items-center gap-3 rounded-md border border-border bg-surface px-3.5 py-3">
+            <div className="flex items-center gap-3 tk-card px-3.5 py-3">
               <button
                 type="button"
                 onClick={() => setKg((v) => Math.max(0.5, +(v - 0.5).toFixed(1)))}
@@ -272,7 +272,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
                 type="button"
                 onClick={() => setKg((v) => +(v + 0.5).toFixed(1))}
                 aria-label="Increase weight"
-                className="grid size-9.5 shrink-0 place-items-center rounded-sm bg-primary-soft text-primary-ink"
+                className="grid size-9.5 shrink-0 place-items-center rounded-sm bg-leaf-soft text-leaf-ink"
               >
                 <Icon name="plus" size={16} />
               </button>
@@ -280,12 +280,12 @@ function SubmitCollection({ issueId }: { issueId: string }) {
           </div>
 
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
+            <p className="text-sm font-extrabold text-ink">
               DROP-OFF POINT
             </p>
-            <div className="overflow-hidden rounded-lg border border-border bg-surface">
+            <div className="overflow-hidden tk-card">
               {destinations.length === 0 && (
-                <p className="px-3.5 py-6 text-center text-xs text-ink-muted">
+                <p className="px-3.5 py-6 text-center text-sm font-semibold text-ink-muted">
                   No depots found nearby.
                 </p>
               )}
@@ -296,17 +296,17 @@ function SubmitCollection({ issueId }: { issueId: string }) {
                   onClick={() => setDestinationId(d.id)}
                   className={cn(
                     "flex w-full items-center gap-3 border-b border-border px-3.5 py-3 text-left last:border-b-0 transition-colors",
-                    destinationId === d.id && "bg-primary-soft",
+                    destinationId === d.id && "bg-leaf-soft",
                   )}
                 >
                   <span className="grid size-9.5 shrink-0 place-items-center rounded-sm bg-surface-2">
                     <Icon name="warehouse" size={17} className="text-ink" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-ink">
+                    <span className="block truncate text-sm font-extrabold text-ink">
                       {d.name}
                     </span>
-                    <span className="block truncate text-[11px] text-ink-muted">
+                    <span className="block truncate text-sm font-semibold text-ink-muted">
                       {d.address}
                     </span>
                   </span>
@@ -314,7 +314,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
                     <Icon
                       name="check"
                       size={17}
-                      className="shrink-0 text-primary-ink"
+                      className="shrink-0 text-leaf-ink"
                     />
                   )}
                 </button>
@@ -324,9 +324,9 @@ function SubmitCollection({ issueId }: { issueId: string }) {
             {selected && metresAway !== null && (
               <p
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-2.5 text-xs font-semibold",
+                  "flex items-center gap-2 rounded-md px-3 py-2.5 text-xs font-extrabold",
                   inRange
-                    ? "bg-primary-soft text-primary-ink"
+                    ? "bg-leaf-soft text-leaf-ink"
                     : "bg-status-review/10 text-status-review",
                 )}
               >
@@ -339,7 +339,7 @@ function SubmitCollection({ issueId }: { issueId: string }) {
           </div>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
+            <span className="text-sm font-extrabold text-ink">
               NOTES (OPTIONAL)
             </span>
             <textarea
@@ -347,14 +347,14 @@ function SubmitCollection({ issueId }: { issueId: string }) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Anything the depot should know…"
-              className="resize-none rounded-md border border-border bg-surface px-3.5 py-3 text-sm text-ink outline-none placeholder:text-ink-muted"
+              className="resize-none tk-card px-3.5 py-3 text-sm text-ink outline-none placeholder:text-ink-muted"
             />
           </label>
 
           <button
             type="submit"
             disabled={busy || !photo || !destinationId}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary disabled:opacity-50"
+            className="tk-btn tk-btn-leaf w-full"
           >
             <Icon name="delivery" size={18} />
             {busy ? "Submitting…" : "Submit for verification"}

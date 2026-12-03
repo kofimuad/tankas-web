@@ -102,10 +102,10 @@ function ModerationQueue() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
       <header>
-        <h1 className="font-display text-[26px] font-bold text-ink">
+        <h1 className="font-display text-[26px] font-semibold text-ink">
           Moderation
         </h1>
-        <p className="text-xs text-ink-muted">
+        <p className="text-sm font-semibold text-ink-muted">
           {issues.length} report{issues.length === 1 ? "" : "s"} awaiting review.
         </p>
       </header>
@@ -123,7 +123,7 @@ function ModerationQueue() {
           return (
             <article
               key={issue.id}
-              className="overflow-hidden rounded-lg border border-border bg-surface"
+              className="overflow-hidden tk-card"
             >
               {issue.picture_url && (
                 <button
@@ -139,7 +139,7 @@ function ModerationQueue() {
                     sizes="(min-width: 768px) 672px, 100vw"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-extrabold text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Icon name="search" size={13} />
                     Inspect photo
                   </span>
@@ -150,7 +150,7 @@ function ModerationQueue() {
                 <div>
                   <Link
                     href={`/issues/${issue.id}`}
-                    className="font-display text-base font-semibold text-ink hover:underline"
+                    className="font-display text-[17px] font-semibold text-ink hover:underline"
                   >
                     {issue.title}
                   </Link>
@@ -163,17 +163,17 @@ function ModerationQueue() {
 
                 {issue.ai_labels?.length ? (
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Icon name="scan" size={14} className="text-primary-ink" />
+                    <Icon name="scan" size={14} className="text-leaf-ink" />
                     {issue.ai_labels.map((l) => (
                       <span
                         key={l}
-                        className="rounded-full bg-surface-2 px-2 py-1 text-[10px] font-medium text-ink"
+                        className="rounded-full bg-surface-2 px-2 py-1 text-xs font-medium text-ink"
                       >
                         {l}
                       </span>
                     ))}
                     {issue.ai_confidence_score ? (
-                      <span className="text-[10px] text-ink-muted">
+                      <span className="text-sm font-semibold text-ink-muted">
                         {Math.round(issue.ai_confidence_score * 100)}% confident
                       </span>
                     ) : null}
@@ -197,7 +197,7 @@ function ModerationQueue() {
                   />
                 </div>
 
-                <p className="flex items-center gap-1.5 rounded-md bg-primary-soft px-3 py-2 text-xs font-semibold text-primary-ink">
+                <p className="flex items-center gap-1.5 rounded-md bg-leaf-soft px-3 py-2 text-xs font-extrabold text-leaf-ink">
                   <Icon name="zap" size={13} />
                   Awards {previewPoints(v.difficulty, v.priority)} points
                 </p>
@@ -208,7 +208,7 @@ function ModerationQueue() {
                       classify.mutate({ id: issue.id, ...v, approved: true })
                     }
                     disabled={busy}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-primary py-2.5 text-xs font-semibold text-on-primary disabled:opacity-60"
+                    className="tk-btn tk-btn-sm tk-btn-leaf flex-1"
                   >
                     <Icon name="check" size={15} />
                     Approve
@@ -218,7 +218,7 @@ function ModerationQueue() {
                       classify.mutate({ id: issue.id, ...v, approved: false })
                     }
                     disabled={busy}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-surface-2 py-2.5 text-xs font-semibold text-danger disabled:opacity-60"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-surface-2 py-2.5 text-xs font-extrabold text-danger disabled:opacity-60"
                   >
                     <Icon name="close" size={15} />
                     Reject
@@ -229,8 +229,8 @@ function ModerationQueue() {
           );
         })
       ) : (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-16 text-center">
-          <Icon name="check" size={28} className="text-primary-ink" />
+        <div className="flex flex-col items-center gap-2 tk-card px-6 py-16 text-center">
+          <Icon name="check" size={28} className="text-leaf-ink" />
           <p className="text-sm text-ink-muted">
             Nothing in the queue — all caught up.
           </p>
@@ -264,7 +264,7 @@ function Choice<T extends string>({
 }) {
   return (
     <fieldset className="space-y-1.5">
-      <legend className="text-[10px] font-semibold tracking-[0.05em] text-ink-muted">
+      <legend className="text-xs font-extrabold tracking-[0.05em] text-ink-muted">
         {legend}
       </legend>
       <div className="flex gap-1.5">
@@ -275,9 +275,9 @@ function Choice<T extends string>({
             aria-pressed={value === o}
             onClick={() => onSelect(o)}
             className={cn(
-              "flex-1 rounded-md border py-2 text-[11px] font-semibold transition-colors",
+              "flex-1 rounded-md border py-2 text-xs font-extrabold transition-colors",
               value === o
-                ? "border-primary bg-primary-soft text-primary-ink"
+                ? "border-leaf-edge bg-leaf-soft text-leaf-ink"
                 : "border-border bg-surface text-ink-muted",
             )}
           >

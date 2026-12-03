@@ -49,7 +49,7 @@ export default function SignupPage() {
       footer={
         <>
           <span className="text-ink-muted">Already have an account?</span>
-          <Link href="/login" className="font-bold text-primary-ink">
+          <Link href="/login" className="font-bold text-leaf-ink">
             Sign in
           </Link>
         </>
