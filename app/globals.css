@@ -4,130 +4,215 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
-   Design tokens — ported 1:1 from ui.pen (theme axis `mode`: light | dark).
-   Change a value here and both themes follow; nothing below hardcodes a colour.
+   Design tokens: the Tankas design system (design/tankas.pen, theme axis
+   `mode`: light | dark). Change a value here and both themes follow; screens
+   never hardcode a colour.
+
+   Older names (primary, prio-*, diff-*, status-*) are kept as aliases of the
+   new palette so existing screens keep working while they move across.
    --------------------------------------------------------------------------- */
 :root {
-  --canvas: #f7f9f8;
+  --canvas: #f5f8f2;
   --surface: #ffffff;
-  --surface-2: #eff3f1;
-  --border: #dde5e1;
-  --ink: #0e1a13;
-  --ink-muted: #5b6b62;
+  --surface-2: #edf3ec;
+  --border: #d8e3da;
+  --border-strong: #768b7d;
+  --ink: #10231a;
+  --ink-muted: #4f6357;
 
-  --primary: #38e07b;
-  --on-primary: #06110a;
-  /* Brand green fails contrast as TEXT on light. Use primary-ink for text/links. */
-  --primary-ink: #0f9d4f;
-  --primary-soft: #e4fbee;
-  --ink-surface: #0e1a13;
-  --glass: #ffffffb8;
+  /* Leaf: actions and points. Leaf fails contrast as TEXT on light, so text
+     and links use leaf-ink. */
+  --leaf: #38e07b;
+  --leaf-edge: #1fa859;
+  --on-leaf: #06110a;
+  --leaf-ink: #0a7a3c;
+  --leaf-soft: #dcf8e6;
 
-  --prio-low: #64748b;
-  --prio-med: #b45309;
-  --prio-high: #dc2626;
+  /* Forest: celebration and hero surfaces. */
+  --forest: #0b3d24;
+  --on-forest: #eaf6ee;
+  --on-forest-muted: #a9cbb6;
 
-  --diff-easy: #15803d;
-  --diff-med: #b45309;
-  --diff-hard: #7e22ce;
+  /* Gold: real money (cedis). */
+  --gold: #ffc233;
+  --gold-edge: #d99a00;
+  --on-gold: #2b1d00;
+  --gold-ink: #8a5a00;
+  --gold-soft: #fff3cf;
 
-  --status-open: #0f9d4f;
-  --status-review: #b45309;
-  --status-resolved: #1d4ed8;
-  --status-rejected: #dc2626;
+  /* Ember: urgency, join now, streaks. */
+  --ember: #ff6b3d;
+  --ember-edge: #d94c1f;
+  --on-ember: #2a0d02;
+  --ember-ink: #b23a10;
+  --ember-soft: #ffe5da;
 
-  --tier-bronze: #a9601f;
-  --tier-silver: #7a8388;
-  --tier-gold: #a87a08;
+  /* Lagoon: information, verified. */
+  --lagoon: #2da8ff;
+  --on-lagoon: #021a2e;
+  --lagoon-ink: #0a62a8;
+  --lagoon-soft: #dcefff;
 
-  --danger: #dc2626;
+  /* Grape: AI and rare things. */
+  --grape: #7c4dee;
+  --on-grape: #ffffff;
+  --grape-ink: #6a3ad6;
+  --grape-soft: #ede5ff;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --danger: #c8281c;
+  --danger-soft: #fde4e1;
+
+  /* Tier fills (medals, avatar rings) and their text-safe inks. */
+  --tier-bronze: #c77a3a;
+  --tier-silver: #a3afb8;
+  --tier-gold: #ffc233;
+  --tier-bronze-ink: #8a4a14;
+  --tier-silver-ink: #56636c;
+  --tier-gold-ink: #8a5a00;
+
+  --focus: #0a62a8;
+  --scrim: #06110acc;
+  --glass: #ffffffd9;
+
+  /* Legacy aliases. */
+  --primary: var(--leaf);
+  --on-primary: var(--on-leaf);
+  --primary-ink: var(--leaf-ink);
+  --primary-soft: var(--leaf-soft);
+  --ink-surface: var(--forest);
+  --prio-low: var(--ink-muted);
+  --prio-med: var(--ember-ink);
+  --prio-high: var(--danger);
+  --diff-easy: var(--leaf-ink);
+  --diff-med: var(--gold-ink);
+  --diff-hard: var(--grape-ink);
+  --status-open: var(--leaf-ink);
+  --status-review: var(--gold-ink);
+  --status-resolved: var(--lagoon-ink);
+  --status-rejected: var(--danger);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
   /* Floating tab bar geometry. Anything else pinned to the bottom of a mobile
      screen must sit above it, so the total height lives here rather than being
-     re-guessed per screen. capsule (h-15) + gap beneath it + safe area. */
-  --tabbar-gap: 0.75rem;
-  --tabbar-capsule: 3.75rem;
+     re-guessed per screen. capsule + gap beneath it + safe area. */
+  --tabbar-gap: 1rem;
+  --tabbar-capsule: 4.75rem;
   --tabbar-height: calc(
     var(--tabbar-capsule) + var(--tabbar-gap) + env(safe-area-inset-bottom, 0px)
   );
 }
 
 .dark {
-  --canvas: #0b120e;
-  --surface: #101a14;
-  --surface-2: #16231b;
-  --border: #223029;
-  --ink: #e8f0ea;
-  --ink-muted: #8fa396;
+  --canvas: #0a1510;
+  --surface: #11211a;
+  --surface-2: #183026;
+  --border: #2a4234;
+  --border-strong: #6f8a7a;
+  --ink: #e8f2ec;
+  --ink-muted: #9ab3a4;
 
-  --primary: #38e07b;
-  --on-primary: #06110a;
-  --primary-ink: #5be894;
-  --primary-soft: #12301f;
-  --ink-surface: #17301f;
-  --glass: #101a14bf;
+  --leaf-edge: #1a8f4a;
+  --leaf-ink: #5be894;
+  --leaf-soft: #143a26;
 
-  --prio-low: #94a3b8;
-  --prio-med: #f59e0b;
-  --prio-high: #f87171;
+  --forest: #0d3b24;
 
-  --diff-easy: #4ade80;
-  --diff-med: #f59e0b;
-  --diff-hard: #c084fc;
+  --gold-edge: #c98f00;
+  --gold-ink: #ffd166;
+  --gold-soft: #3a2d0b;
 
-  --status-open: #5be894;
-  --status-review: #f59e0b;
-  --status-resolved: #60a5fa;
-  --status-rejected: #f87171;
+  --ember-edge: #c8461c;
+  --ember-ink: #ff9a78;
+  --ember-soft: #3d1b0f;
 
-  --tier-bronze: #cd7f32;
-  --tier-silver: #b8c0c4;
-  --tier-gold: #ffd43b;
+  --lagoon-ink: #7cc8ff;
+  --lagoon-soft: #0f2b41;
 
-  --danger: #f87171;
+  --grape-ink: #c1a9ff;
+  --grape-soft: #2a1e4b;
+
+  --danger: #ff7a70;
+  --danger-soft: #3f1714;
+
+  --tier-bronze: #d58a4a;
+  --tier-silver: #b8c3cb;
+  --tier-bronze-ink: #e9a46a;
+  --tier-silver-ink: #c3ced6;
+  --tier-gold-ink: #ffd166;
+
+  --focus: #7cc8ff;
+  --scrim: #000000cc;
+  --glass: #11211ae6;
 }
 
 @theme inline {
-  --font-display: var(--font-syne), "Syne", sans-serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-display: var(--font-fredoka), "Fredoka", ui-rounded, sans-serif;
+  --font-sans: var(--font-nunito), "Nunito", ui-sans-serif, sans-serif;
 
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+
+  --color-leaf: var(--leaf);
+  --color-leaf-edge: var(--leaf-edge);
+  --color-on-leaf: var(--on-leaf);
+  --color-leaf-ink: var(--leaf-ink);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-forest: var(--forest);
+  --color-on-forest: var(--on-forest);
+  --color-on-forest-muted: var(--on-forest-muted);
+  --color-gold: var(--gold);
+  --color-gold-edge: var(--gold-edge);
+  --color-on-gold: var(--on-gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-ember: var(--ember);
+  --color-ember-edge: var(--ember-edge);
+  --color-on-ember: var(--on-ember);
+  --color-ember-ink: var(--ember-ink);
+  --color-ember-soft: var(--ember-soft);
+  --color-lagoon: var(--lagoon);
+  --color-on-lagoon: var(--on-lagoon);
+  --color-lagoon-ink: var(--lagoon-ink);
+  --color-lagoon-soft: var(--lagoon-soft);
+  --color-grape: var(--grape);
+  --color-on-grape: var(--on-grape);
+  --color-grape-ink: var(--grape-ink);
+  --color-grape-soft: var(--grape-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-tier-bronze: var(--tier-bronze);
+  --color-tier-silver: var(--tier-silver);
+  --color-tier-gold: var(--tier-gold);
+  --color-tier-bronze-ink: var(--tier-bronze-ink);
+  --color-tier-silver-ink: var(--tier-silver-ink);
+  --color-tier-gold-ink: var(--tier-gold-ink);
+  --color-scrim: var(--scrim);
+  --color-glass: var(--glass);
 
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
   --color-primary-ink: var(--primary-ink);
   --color-primary-soft: var(--primary-soft);
   --color-ink-surface: var(--ink-surface);
-  --color-glass: var(--glass);
-
   --color-prio-low: var(--prio-low);
   --color-prio-med: var(--prio-med);
   --color-prio-high: var(--prio-high);
-
   --color-diff-easy: var(--diff-easy);
   --color-diff-med: var(--diff-med);
   --color-diff-hard: var(--diff-hard);
-
   --color-status-open: var(--status-open);
   --color-status-review: var(--status-review);
   --color-status-resolved: var(--status-resolved);
   --color-status-rejected: var(--status-rejected);
-
-  --color-tier-bronze: var(--tier-bronze);
-  --color-tier-silver: var(--tier-silver);
-  --color-tier-gold: var(--tier-gold);
-
-  --color-danger: var(--danger);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -144,17 +229,113 @@
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-weight: 500;
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-weight: 600;
   }
 
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Chunky buttons sit on a solid ledge and press down into it. */
+  .tk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms;
+    --ledge: transparent;
+    box-shadow: 0 4px 0 var(--ledge);
+    cursor: pointer;
+  }
+  .tk-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--ledge);
+  }
+  .tk-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .tk-btn-sm {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-size: 15px;
+    border-radius: var(--radius-md);
+  }
+  .tk-btn-leaf { background: var(--leaf); color: var(--on-leaf); --ledge: var(--leaf-edge); }
+  .tk-btn-gold { background: var(--gold); color: var(--on-gold); --ledge: var(--gold-edge); }
+  .tk-btn-ember { background: var(--ember); color: var(--on-ember); --ledge: var(--ember-edge); }
+  .tk-btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--border);
+  }
+  .tk-btn-secondary:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--border); }
+  .tk-btn-on-dark { background: rgb(255 255 255 / 0.12); color: var(--on-forest); }
+  .tk-btn-danger { background: var(--danger-soft); color: var(--danger); }
+
+  /* Cards: 2px border, generous radius. */
+  .tk-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Text inputs share one look across auth, report and admin. */
+  .tk-field {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0 0.875rem;
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    transition: border-color 120ms;
+  }
+  .tk-field:focus-within { border-color: var(--leaf-edge); }
+
+  /* Pill-shaped segmented control. */
+  .tk-seg {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .tk-seg > * {
+    flex: 1 1 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tk-seg > [aria-pressed="true"],
+  .tk-seg > [aria-selected="true"],
+  .tk-seg > [aria-current="page"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 0 var(--border);
   }
 }
 
@@ -166,6 +347,10 @@
     -webkit-backdrop-filter: blur(18px);
   }
 
+  .shadow-float {
+    box-shadow: 0 8px 24px -6px rgb(6 17 10 / 0.16);
+  }
+
   .skeleton {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     background-color: var(--surface-2);
@@ -174,6 +359,15 @@
 
   @keyframes pulse {
     50% { opacity: 0.5; }
+  }
+
+  /* Celebration entrance for medals and rewards. */
+  .tk-pop {
+    animation: tk-pop 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  @keyframes tk-pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
   }
 
   /* Tabular figures keep points/kg/rank from jittering as they update. */

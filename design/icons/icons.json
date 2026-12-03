@@ -1,0 +1,573 @@
+{
+ "home": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "house"
+ },
+ "map": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "map"
+ },
+ "pin": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "map-pin"
+ },
+ "locate": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "locate-fixed"
+ },
+ "route": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "route"
+ },
+ "layers": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "layers"
+ },
+ "back": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "arrow-left"
+ },
+ "forward": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "arrow-right"
+ },
+ "chevron-left": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "chevron-left"
+ },
+ "chevron-right": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "chevron-right"
+ },
+ "chevron-down": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "chevron-down"
+ },
+ "chevron-up": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "chevron-up"
+ },
+ "close": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "x"
+ },
+ "menu": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "menu"
+ },
+ "more": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "ellipsis"
+ },
+ "external": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "external-link"
+ },
+ "dashboard": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "layout-dashboard"
+ },
+ "list": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "list"
+ },
+ "grid": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "layout-grid"
+ },
+ "logout": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "log-out"
+ },
+ "login": {
+  "group": "Navigation",
+  "source": "lucide",
+  "lucide": "log-in"
+ },
+ "plus": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "plus"
+ },
+ "minus": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "minus"
+ },
+ "search": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "search"
+ },
+ "filter": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "sliders-horizontal"
+ },
+ "sort": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "arrow-up-down"
+ },
+ "camera": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "camera"
+ },
+ "image": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "image"
+ },
+ "upload": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "upload"
+ },
+ "download": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "download"
+ },
+ "send": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "send"
+ },
+ "edit": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "pencil"
+ },
+ "trash": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "trash-2"
+ },
+ "copy": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "copy"
+ },
+ "share": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "share-2"
+ },
+ "refresh": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "rotate-cw"
+ },
+ "bookmark": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "bookmark"
+ },
+ "heart": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "heart"
+ },
+ "flag": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "flag"
+ },
+ "qr": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "qr-code"
+ },
+ "settings": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "settings"
+ },
+ "bell": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "bell"
+ },
+ "bell-off": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "bell-off"
+ },
+ "sun": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "sun"
+ },
+ "moon": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "moon"
+ },
+ "eye": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "eye"
+ },
+ "eye-off": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "eye-off"
+ },
+ "lock": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "lock"
+ },
+ "mail": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "mail"
+ },
+ "phone": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "smartphone"
+ },
+ "calendar": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "calendar"
+ },
+ "clock": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "clock"
+ },
+ "history": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "history"
+ },
+ "loader": {
+  "group": "Actions",
+  "source": "lucide",
+  "lucide": "loader-circle"
+ },
+ "check": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "circle-check"
+ },
+ "check-plain": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "check"
+ },
+ "info": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "info"
+ },
+ "alert": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "triangle-alert"
+ },
+ "error": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "circle-x"
+ },
+ "help": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "circle-help"
+ },
+ "verified": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "badge-check"
+ },
+ "shield": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "shield-check"
+ },
+ "ban": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "ban"
+ },
+ "pending": {
+  "group": "Status",
+  "source": "lucide",
+  "lucide": "hourglass"
+ },
+ "user": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "circle-user"
+ },
+ "users": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "users"
+ },
+ "user-plus": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "user-plus"
+ },
+ "user-check": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "user-check"
+ },
+ "group": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "users-round"
+ },
+ "pledge": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "hand-heart"
+ },
+ "handshake": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "handshake"
+ },
+ "megaphone": {
+  "group": "People",
+  "source": "lucide",
+  "lucide": "megaphone"
+ },
+ "leaf": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "leaf"
+ },
+ "recycle": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "recycle"
+ },
+ "broom": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "brush-cleaning"
+ },
+ "bin": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "trash"
+ },
+ "drain": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "droplets"
+ },
+ "bottle": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "milk"
+ },
+ "scale": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "weight"
+ },
+ "warehouse": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "warehouse"
+ },
+ "delivery": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "package-check"
+ },
+ "package": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "package"
+ },
+ "truck": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "truck"
+ },
+ "scan": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "scan-eye"
+ },
+ "sparkles": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "sparkles"
+ },
+ "tree": {
+  "group": "Cleanup",
+  "source": "lucide",
+  "lucide": "trees"
+ },
+ "wallet": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "wallet"
+ },
+ "money": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "banknote"
+ },
+ "coins": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "coins"
+ },
+ "gift": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "gift"
+ },
+ "bag": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "shopping-bag"
+ },
+ "shirt": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "shirt"
+ },
+ "ticket": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "ticket"
+ },
+ "trophy": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "trophy"
+ },
+ "medal": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "medal"
+ },
+ "crown": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "crown"
+ },
+ "star": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "star"
+ },
+ "flame": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "flame"
+ },
+ "zap": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "zap"
+ },
+ "target": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "target"
+ },
+ "chart": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "chart-column"
+ },
+ "trending-up": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "trending-up"
+ },
+ "trending-down": {
+  "group": "Rewards",
+  "source": "lucide",
+  "lucide": "trending-down"
+ },
+ "points": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "cedi": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "streak": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "quest": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "quest-report": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "quest-cleanup": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "quest-collect": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "quest-rally": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "quest-rare": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "xp": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "level": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "tankas": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "momo": {
+  "group": "Tankas",
+  "source": "tankas"
+ },
+ "ai": {
+  "group": "Tankas",
+  "source": "tankas"
+ }
+}

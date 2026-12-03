@@ -8,9 +8,18 @@ import { AppShell } from "@/components/app-shell";
 import { TierHero } from "@/components/tier-hero";
 import { IssueCard } from "@/components/issue-card";
 import { StatTile } from "@/components/ui/stat-tile";
-import { Icon } from "@/components/ui/icon";
+import { Icon, type IconName } from "@/components/ui/icon";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { TIER, formatKg, tierForPoints } from "@/lib/design";
+import {
+  TIER,
+  TONE,
+  formatKg,
+  formatPoints,
+  greeting,
+  initials,
+  tierForPoints,
+  type Tone,
+} from "@/lib/design";
 import {
   issuesApi,
   leaderboardApi,
@@ -84,114 +93,78 @@ function DashboardContent() {
   const tier = tierForPoints(user.total_points);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-4 lg:px-8 lg:py-7">
+    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
       {/* Mobile identity header. On desktop the topbar carries these actions. */}
-      <header className="flex items-center gap-3 lg:hidden">
-        <span
+      <header className="flex items-center gap-2.5 lg:hidden">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-ink-muted">{greeting()}</p>
+          <p className="truncate font-display text-[26px] font-semibold leading-[30px] text-ink">
+            {name.split(" ")[0]}
+          </p>
+        </div>
+        <ThemeToggle />
+        <Link
+          href="/profile"
+          aria-label="Your profile"
           className={cn(
-            "grid size-11 shrink-0 place-items-center rounded-full bg-surface-2 font-display text-[15px] font-bold text-primary-ink ring-2",
+            "grid size-11 shrink-0 place-items-center rounded-full bg-leaf font-display text-[15px] font-semibold text-on-leaf ring-[3px] ring-offset-2 ring-offset-canvas",
             TIER[tier].ring,
           )}
         >
           {initials(name)}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-xs text-ink-muted">{greeting()}</p>
-          <p className="truncate font-display text-lg font-bold text-ink">
-            {name}
-          </p>
-        </div>
-        <ThemeToggle />
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="grid size-10 place-items-center rounded-full border border-border bg-surface text-ink"
-        >
-          <Icon name="bell" size={18} />
-        </button>
+        </Link>
       </header>
 
       <header className="hidden items-center justify-between lg:flex">
         <div>
-          <h1 className="font-display text-[28px] font-bold text-ink">
+          <h1 className="font-display text-[34px] font-bold leading-[38px] text-ink">
             {greeting()}, {name.split(" ")[0]}
           </h1>
-          <p className="text-[13px] text-ink-muted">
-            {nearby.length} open issues near you
-            {stats?.volunteer_streak
-              ? ` · ${stats.volunteer_streak} day volunteer streak`
-              : ""}
+          <p className="text-base font-semibold text-ink-muted">
+            {nearby.length} open quests near you
           </p>
         </div>
         {rank && (
-          <span className="flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-xs">
-            <Icon name="trophy" size={16} className={TIER[tier].text} />
-            <span className="font-semibold text-ink">Rank #{rank}</span>
-            <span className="text-ink-muted">points</span>
-          </span>
+          <Link
+            href="/leaderboard"
+            className="tk-card flex items-center gap-2 px-4 py-2.5 text-sm font-extrabold"
+          >
+            <Icon name="trophy" size={18} className={TIER[tier].text} />
+            <span className="text-ink">Rank #{rank}</span>
+          </Link>
         )}
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-6">
-          <div className="lg:hidden">
-            <TierHero points={user.total_points} />
-          </div>
+      <div className="flex flex-wrap gap-2">
+        <Chip icon="flame" coin="bg-ember text-on-ember" label={`${stats?.volunteer_streak ?? 0}`} title="Day streak" />
+        <Chip icon="zap" coin="bg-leaf text-on-leaf" label={formatPoints(user.total_points)} title="Points" />
+        <Chip icon="medal" coin={cn(TIER[tier].fill, TIER[tier].onFill)} label={TIER[tier].label} title="Tier" />
+      </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatTile
-              icon="flag"
-              value={stats?.issues_reported ?? 0}
-              label="Issues reported"
-            />
-            <StatTile
-              icon="check"
-              value={stats?.tasks_completed ?? 0}
-              label="Tasks done"
-            />
-            <StatTile
-              icon="leaf"
-              value={stats?.areas_cleaned ?? 0}
-              label="Areas cleaned"
-            />
-            <StatTile
-              icon="scale"
-              value={formatKg(stats?.total_kg_collected ?? 0)}
-              label="Kg collected"
-            />
-            <StatTile
-              icon="clock"
-              value={stats?.volunteer_hours ?? 0}
-              label="Volunteer hrs"
-            />
-            <StatTile
-              icon="flame"
-              value={stats?.volunteer_streak ?? 0}
-              label="Day streak"
-            />
-            <StatTile
-              icon="medal"
-              value={stats?.badges_earned ?? 0}
-              label="Badges"
-            />
-            <StatTile
-              icon="zap"
-              value={user.total_points.toLocaleString()}
-              label="Total points"
-            />
-          </div>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="space-y-6">
+          <StreakCard days={stats?.volunteer_streak ?? 0} />
+
+          <section className="space-y-2.5">
+            <h2 className="font-display text-[21px] font-semibold text-ink">
+              Ways to earn today
+            </h2>
+            <QuestLink href="/report" icon="camera" tone="leaf" title="Report a new spot" meta="Snap a photo of rubbish near you" reward="+15" />
+            <QuestLink href="/map" icon="users" tone="lagoon" title="Join a cleanup crew" meta="Clear a spot with neighbours" reward="+10–60" />
+            <QuestLink href="/collections" icon="recycle" tone="gold" title="Deliver to a depot" meta="Plastic and metal, weighed and paid" reward="GHS 2/kg" />
+          </section>
 
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-[17px] font-semibold text-ink lg:text-lg">
-                Nearby issues
+              <h2 className="font-display text-[21px] font-semibold text-ink">
+                Near you
               </h2>
               <Link
-                href="/issues"
-                className="flex items-center gap-1 text-xs font-semibold text-primary-ink"
+                href="/map"
+                className="flex items-center gap-1 text-sm font-extrabold text-leaf-ink"
               >
-                See all
-                <Icon name="forward" size={14} />
+                See map
+                <Icon name="forward" size={16} />
               </Link>
             </div>
 
@@ -214,35 +187,40 @@ function DashboardContent() {
         </div>
 
         <aside className="space-y-5">
-          <div className="hidden lg:block">
-            <TierHero points={user.total_points} />
+          <TierHero points={user.total_points} />
+
+          <div className="grid grid-cols-2 gap-3">
+            <StatTile icon="flag" value={stats?.issues_reported ?? 0} label="Reports" />
+            <StatTile icon="broom" tone="lagoon" value={stats?.tasks_completed ?? 0} label="Cleanups" />
+            <StatTile icon="recycle" tone="gold" value={`${formatKg(stats?.total_kg_collected ?? 0)} kg`} label="Collected" />
+            <StatTile icon="clock" tone="grape" value={stats?.volunteer_hours ?? 0} label="Volunteer hours" />
           </div>
 
           {rankings.length > 0 && (
-            <section className="overflow-hidden rounded-lg border border-border bg-surface">
-              <div className="flex items-center justify-between border-b border-border px-3.5 py-3.5">
-                <h2 className="font-display text-[15px] font-semibold text-ink">
-                  Top warriors
+            <section className="tk-card overflow-hidden p-1.5">
+              <div className="flex items-center justify-between px-3 pb-1 pt-2.5">
+                <h2 className="font-display text-[17px] font-semibold text-ink">
+                  Top Warriors
                 </h2>
-                <Link href="/leaderboard" className="text-[11px] text-ink-muted">
-                  This week
+                <Link href="/leaderboard" className="text-sm font-extrabold text-leaf-ink">
+                  Ranks
                 </Link>
               </div>
               {rankings.map((row) => (
                 <div
                   key={row.rank}
-                  className="flex items-center gap-2.5 border-b border-border px-3.5 py-2.5 last:border-b-0"
+                  className="flex items-center gap-3 rounded-md px-3 py-2.5"
                 >
-                  <span className="numeric w-4 text-xs font-bold text-ink-muted">
+                  <span className="numeric w-5 text-center text-[17px] font-semibold text-ink-muted">
                     {row.rank}
                   </span>
-                  <span className="grid size-7 place-items-center rounded-full bg-surface-2 text-[10px] font-semibold text-ink-muted">
+                  <span className="grid size-9 place-items-center rounded-full bg-leaf-soft text-xs font-extrabold text-leaf-ink">
                     {initials(row.display_name || row.username)}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-xs font-medium text-ink">
+                  <span className="min-w-0 flex-1 truncate text-base font-extrabold text-ink">
                     {row.display_name || row.username}
                   </span>
-                  <span className="numeric text-[13px] font-bold text-ink">
+                  <span className="numeric text-[17px] font-semibold text-ink">
                     {Math.round(row.metric_value).toLocaleString()}
                   </span>
                 </div>
@@ -253,17 +231,13 @@ function DashboardContent() {
           {!user.email_verified && (
             <Link
               href={`/verify-email?email=${encodeURIComponent(user.email)}`}
-              className="flex items-center gap-3 rounded-lg border border-status-review/30 bg-status-review/10 p-3.5"
+              className="flex items-center gap-3 rounded-lg bg-gold-soft p-4"
             >
-              <Icon
-                name="info"
-                size={18}
-                className="shrink-0 text-status-review"
-              />
-              <span className="flex-1 text-xs text-status-review">
+              <Icon name="info" size={20} className="shrink-0 text-gold-ink" />
+              <span className="flex-1 text-sm font-bold text-gold-ink">
                 Verify your email to unlock redemptions.
               </span>
-              <Icon name="forward" size={14} className="text-status-review" />
+              <Icon name="forward" size={16} className="text-gold-ink" />
             </Link>
           )}
         </aside>
@@ -272,35 +246,108 @@ function DashboardContent() {
   );
 }
 
+function Chip({ icon, coin, label, title }: { icon: IconName; coin: string; label: string; title: string }) {
+  return (
+    <span
+      title={title}
+      className="inline-flex h-[38px] items-center gap-1.5 rounded-full border-2 border-border bg-surface pl-1.5 pr-3"
+    >
+      <span className={cn("grid size-[26px] place-items-center rounded-full", coin)}>
+        <Icon name={icon} size={16} />
+      </span>
+      <span className="numeric text-[17px] font-semibold text-ink">{label}</span>
+      <span className="sr-only">{title}</span>
+    </span>
+  );
+}
+
+/** Seven flames; the streak lights them from the left. The API gives a count, not dates. */
+function StreakCard({ days }: { days: number }) {
+  const lit = Math.min(days, 7);
+  return (
+    <section className="tk-card flex flex-col gap-3.5 p-4">
+      <div>
+        <h2 className="font-display text-[21px] font-semibold text-ink">
+          {days > 0 ? `${days}-day streak` : "Start a streak"}
+        </h2>
+        <p className="text-sm font-semibold text-ink-muted">
+          {days > 0
+            ? "Do one cleanup today to keep it alive"
+            : "Volunteer on a cleanup today to light the first flame"}
+        </p>
+      </div>
+      <div className="flex justify-between" aria-hidden>
+        {Array.from({ length: 7 }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "grid size-9 place-items-center rounded-full",
+              i < lit
+                ? "bg-ember text-on-ember"
+                : i === lit
+                  ? "border-2 border-ember text-ink-muted"
+                  : "bg-surface-2 text-ink-muted",
+            )}
+          >
+            <Icon name="flame" size={18} />
+          </span>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function QuestLink({
+  href,
+  icon,
+  tone,
+  title,
+  meta,
+  reward,
+}: {
+  href: string;
+  icon: IconName;
+  tone: Tone;
+  title: string;
+  meta: string;
+  reward: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="tk-card flex items-center gap-3 p-3.5 transition-colors hover:border-leaf-edge"
+    >
+      <span className={cn("grid size-12 shrink-0 place-items-center rounded-md", TONE[tone].soft)}>
+        <Icon name={icon} size={24} className={TONE[tone].ink} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-[17px] font-semibold text-ink">{title}</span>
+        <span className="block text-sm font-semibold text-ink-muted">{meta}</span>
+      </span>
+      <span
+        className={cn(
+          "shrink-0 rounded-full px-2.5 py-1.5 text-[15px] font-extrabold",
+          tone === "gold" ? "bg-gold-soft text-gold-ink" : "bg-leaf-soft text-leaf-ink",
+        )}
+      >
+        {reward}
+      </span>
+    </Link>
+  );
+}
+
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-12 text-center">
-      <Icon name="leaf" size={28} className="text-primary-ink" />
-      <p className="text-sm text-ink-muted">
+    <div className="tk-card flex flex-col items-center gap-2 px-6 py-12 text-center">
+      <Icon name="leaf" size={32} className="text-leaf-ink" />
+      <p className="text-base font-semibold text-ink-muted">
         No open issues nearby — your area is clean.
       </p>
-      <Link href="/issues" className="text-xs font-semibold text-primary-ink">
+      <Link href="/issues" className="text-sm font-extrabold text-leaf-ink">
         Browse all issues
       </Link>
     </div>
   );
-}
-
-function greeting() {
-  const h = new Date().getHours();
-  if (h < 12) return "Good morning";
-  if (h < 18) return "Good afternoon";
-  return "Good evening";
-}
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
 }
 
 export default function DashboardPage() {

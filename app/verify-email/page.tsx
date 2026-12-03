@@ -112,7 +112,7 @@ function VerifyForm() {
               autoComplete={i === 0 ? "one-time-code" : "off"}
               maxLength={1}
               aria-label={`Digit ${i + 1}`}
-              className="numeric size-12 rounded-md border border-border bg-surface text-center text-xl font-bold text-ink outline-none focus:border-primary"
+              className="numeric size-12 tk-card text-center text-xl font-bold text-ink outline-none focus:border-leaf-edge"
             />
           ))}
         </div>
@@ -125,7 +125,7 @@ function VerifyForm() {
           type="button"
           onClick={resend}
           disabled={countdown > 0 || resending}
-          className="text-center text-[13px] font-semibold text-primary-ink disabled:text-ink-muted"
+          className="text-center text-sm font-extrabold text-leaf-ink disabled:text-ink-muted"
         >
           {countdown > 0
             ? `Resend code in ${countdown}s`

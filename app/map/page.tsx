@@ -7,7 +7,7 @@ import { AuthGuard } from "@/components/auth-guard";
 import { AppShell } from "@/components/app-shell";
 import { IssueCard } from "@/components/issue-card";
 import { Icon } from "@/components/ui/icon";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { EmptyCard, ViewToggle } from "@/components/ui/page-header";
 import { issuesApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -63,21 +63,21 @@ function MapContent() {
   );
 
   return (
-    <div className="flex flex-col lg:h-[calc(100vh-68px)] lg:flex-row">
-      <div className="relative h-[45vh] shrink-0 lg:h-full lg:flex-1">
+    <div className="flex flex-col lg:h-[calc(100vh-72px)] lg:flex-row">
+      <div className="relative h-[52vh] shrink-0 lg:h-full lg:flex-1">
         <IssuesMap center={center} issues={issues} zoom={zoomFor(radius)} />
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] flex items-start justify-between gap-2 p-3">
-          <div className="pointer-events-auto flex gap-1.5 rounded-full border border-border bg-surface/95 p-1 backdrop-blur">
+          <div className="pointer-events-auto flex gap-1 rounded-full bg-surface p-1 shadow-float">
             {RADII.map((r) => (
               <button
                 key={r}
                 onClick={() => setRadius(r)}
                 aria-pressed={radius === r}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors",
+                  "rounded-full px-3 py-1.5 text-sm font-extrabold transition-colors",
                   radius === r
-                    ? "bg-primary text-on-primary"
+                    ? "bg-leaf text-on-leaf"
                     : "text-ink-muted hover:text-ink",
                 )}
               >
@@ -89,29 +89,28 @@ function MapContent() {
           <button
             onClick={locate}
             aria-label="Center on my location"
-            className="pointer-events-auto grid size-10 place-items-center rounded-full border border-border bg-surface/95 text-ink backdrop-blur"
+            className="pointer-events-auto grid size-11 place-items-center rounded-full bg-surface text-lagoon-ink shadow-float"
           >
-            <Icon name="pin" size={18} />
+            <Icon name="locate" size={22} />
           </button>
         </div>
       </div>
 
-      <aside className="flex min-h-0 flex-col gap-3 border-border p-4 lg:w-96 lg:overflow-y-auto lg:border-l lg:p-5">
+      <aside className="relative z-[600] -mt-7 flex min-h-0 flex-col gap-3 rounded-t-xl bg-surface p-4 pt-3 shadow-float lg:mt-0 lg:w-96 lg:overflow-y-auto lg:rounded-none lg:border-l-2 lg:border-border lg:p-5 lg:shadow-none">
+        <span aria-hidden className="mx-auto h-[5px] w-10 rounded-full bg-border lg:hidden" />
         <header className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="font-display text-lg font-bold text-ink">
-              Issues near you
+            <h1 className="font-display text-[21px] font-semibold text-ink">
+              {loading ? "Spots near you" : `${issues.length} spots near you`}
             </h1>
-            <p className="text-xs text-ink-muted">
+            <p className="text-sm font-semibold text-ink-muted">
               {loading
                 ? "Searching…"
                 : `${issues.length} within ${radius} km`}
               {!located && " · using Accra as your location"}
             </p>
           </div>
-          <div className="lg:hidden">
-            <ThemeToggle />
-          </div>
+          <ViewToggle current="map" />
         </header>
 
         {loading ? (
@@ -127,12 +126,7 @@ function MapContent() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-12 text-center">
-            <Icon name="leaf" size={26} className="text-primary-ink" />
-            <p className="text-sm text-ink-muted">
-              Nothing reported within {radius} km.
-            </p>
-          </div>
+          <EmptyCard icon="leaf">Nothing reported within {radius} km.</EmptyCard>
         )}
       </aside>
     </div>

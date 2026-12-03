@@ -67,7 +67,7 @@ export function ImageLightbox({
             type="button"
             onClick={() => setZoomed((z) => !z)}
             aria-pressed={zoomed}
-            className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/25"
+            className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-extrabold text-white transition-colors hover:bg-white/25"
           >
             <Icon name={zoomed ? "minus" : "plus"} size={14} />
             {zoomed ? "Fit" : "Zoom"}
@@ -125,7 +125,7 @@ export function ImageLightbox({
         )}
       </div>
 
-      <p className="shrink-0 pb-4 text-center text-[11px] text-white/50">
+      <p className="shrink-0 pb-4 text-center text-xs text-white/50">
         Click the photo to {zoomed ? "fit" : "zoom"} · Esc to close
       </p>
     </div>

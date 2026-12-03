@@ -62,10 +62,10 @@ function PledgesContent() {
     <div className="mx-auto w-full max-w-2xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-[26px] font-bold text-ink">
+          <h1 className="font-display text-[26px] font-semibold text-ink">
             My pledges
           </h1>
-          <p className="text-xs text-ink-muted">
+          <p className="text-sm font-semibold text-ink-muted">
             What you&apos;ve promised to cleanups.
           </p>
         </div>
@@ -86,8 +86,8 @@ function PledgesContent() {
               className={cn(
                 "rounded-full px-3.5 py-2 text-xs transition-colors",
                 active
-                  ? "bg-primary font-semibold text-on-primary"
-                  : "border border-border bg-surface font-medium text-ink-muted hover:text-ink",
+                  ? "bg-leaf-soft font-extrabold text-leaf-ink"
+                  : "bg-surface-2 font-extrabold text-ink-muted hover:text-ink",
               )}
             >
               {f.label}
@@ -107,21 +107,21 @@ function PledgesContent() {
           {pledges.map((p) => (
             <div
               key={p.id}
-              className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3.5"
+              className="flex flex-col gap-3 tk-card p-3.5"
             >
               <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-primary-soft">
+                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-leaf-soft">
                   <Icon
                     name={p.pledge_type === "money" ? "money" : "package"}
                     size={18}
-                    className="text-primary-ink"
+                    className="text-leaf-ink"
                   />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-ink">
                     {p.description || p.pledge_type}
                   </p>
-                  <p className="text-[11px] capitalize text-ink-muted">
+                  <p className="text-xs capitalize text-ink-muted">
                     {p.pledge_type}
                     {p.amount ? ` · GHS ${p.amount}` : ""}
                     {p.quantity > 1 ? ` · ×${p.quantity}` : ""}
@@ -141,14 +141,14 @@ function PledgesContent() {
                   <button
                     onClick={() => fulfil.mutate(p.id)}
                     disabled={busy}
-                    className="flex-1 rounded-md bg-primary py-2.5 text-xs font-semibold text-on-primary disabled:opacity-60"
+                    className="tk-btn tk-btn-sm tk-btn-leaf flex-1"
                   >
                     Mark fulfilled
                   </button>
                   <button
                     onClick={() => cancel.mutate(p.id)}
                     disabled={busy}
-                    className="flex-1 rounded-md bg-surface-2 py-2.5 text-xs font-semibold text-danger disabled:opacity-60"
+                    className="flex-1 rounded-md bg-surface-2 py-2.5 text-xs font-extrabold text-danger disabled:opacity-60"
                   >
                     Cancel
                   </button>
@@ -158,10 +158,10 @@ function PledgesContent() {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-14 text-center">
+        <div className="flex flex-col items-center gap-2 tk-card px-6 py-14 text-center">
           <Icon name="heart" size={26} className="text-ink-muted" />
           <p className="text-sm text-ink-muted">No {status} pledges.</p>
-          <Link href="/issues" className="text-xs font-semibold text-primary-ink">
+          <Link href="/issues" className="text-xs font-extrabold text-leaf-ink">
             Find a cleanup to support
           </Link>
         </div>

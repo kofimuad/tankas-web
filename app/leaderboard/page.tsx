@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/auth-context";
 import { leaderboardApi } from "@/lib/api";
 import { TIER, tierForPoints, type Tier } from "@/lib/design";
 import { cn } from "@/lib/utils";
+import { initials } from "@/lib/design";
 
 // The five boards the API exposes (`leaderboard_service.py`).
 const TABS = [
@@ -56,10 +57,10 @@ function LeaderboardContent() {
     <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-[26px] font-bold text-ink">
+          <h1 className="font-display text-[26px] font-semibold text-ink">
             Leaderboards
           </h1>
-          <p className="text-xs text-ink-muted">Top warriors this week</p>
+          <p className="text-sm font-semibold text-ink-muted">Top warriors this week</p>
         </div>
         <div className="lg:hidden">
           <ThemeToggle />
@@ -82,8 +83,8 @@ function LeaderboardContent() {
               className={cn(
                 "shrink-0 rounded-full px-4 py-2 text-xs transition-colors",
                 active
-                  ? "bg-primary font-semibold text-on-primary"
-                  : "border border-border bg-surface font-medium text-ink-muted hover:text-ink",
+                  ? "bg-leaf-soft font-extrabold text-leaf-ink"
+                  : "bg-surface-2 font-extrabold text-ink-muted hover:text-ink",
               )}
             >
               {t.label}
@@ -98,7 +99,7 @@ function LeaderboardContent() {
           <div className="skeleton h-64" />
         </div>
       ) : rows.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-16 text-center">
+        <div className="flex flex-col items-center gap-2 tk-card px-6 py-16 text-center">
           <Icon name="trophy" size={28} className="text-ink-muted" />
           <p className="text-sm text-ink-muted">
             No rankings for this board yet.
@@ -127,28 +128,28 @@ function LeaderboardContent() {
                     >
                       {initials(row.display_name || row.username)}
                     </span>
-                    <span className="w-full truncate text-center text-[11px] font-semibold text-ink">
+                    <span className="w-full truncate text-center text-xs font-extrabold text-ink">
                       {row.display_name || row.username}
                     </span>
                     <div
                       className={cn(
                         "flex w-full flex-col items-center justify-center gap-0.5 rounded-t-[10px]",
                         height,
-                        first ? "bg-primary" : "bg-surface-2",
+                        first ? "bg-gold" : "bg-surface-2",
                       )}
                     >
                       <span
                         className={cn(
                           "numeric text-xl font-bold",
-                          first ? "text-on-primary" : "text-ink-muted",
+                          first ? "text-on-gold" : "text-ink-muted",
                         )}
                       >
                         {row.rank}
                       </span>
                       <span
                         className={cn(
-                          "text-[11px] font-semibold",
-                          first ? "text-on-primary/75" : "text-ink-muted",
+                          "text-xs font-extrabold",
+                          first ? "text-on-gold/80" : "text-ink-muted",
                         )}
                       >
                         {format(row.metric_value)}
@@ -160,7 +161,7 @@ function LeaderboardContent() {
             </div>
           )}
 
-          <div className="overflow-hidden rounded-lg border border-border bg-surface">
+          <div className="overflow-hidden tk-card">
             {(podium.length === 3 ? rest : rows).map((row) => {
               const me = row.user_id === user?.id;
               return (
@@ -168,22 +169,22 @@ function LeaderboardContent() {
                   key={row.user_id}
                   className={cn(
                     "flex items-center gap-3 border-b border-border px-3.5 py-2.5 last:border-b-0",
-                    me && "bg-primary-soft",
+                    me && "bg-leaf-soft",
                   )}
                 >
                   <span
                     className={cn(
-                      "numeric w-5 text-[13px] font-bold",
-                      me ? "text-primary-ink" : "text-ink-muted",
+                      "numeric w-5 text-sm font-bold",
+                      me ? "text-leaf-ink" : "text-ink-muted",
                     )}
                   >
                     {row.rank}
                   </span>
                   <span
                     className={cn(
-                      "grid size-8 place-items-center rounded-full text-[11px] font-semibold",
+                      "grid size-8 place-items-center rounded-full text-xs font-extrabold",
                       me
-                        ? "bg-primary text-on-primary"
+                        ? "bg-leaf text-on-leaf"
                         : "bg-surface-2 text-ink-muted",
                     )}
                   >
@@ -191,7 +192,7 @@ function LeaderboardContent() {
                   </span>
                   <span
                     className={cn(
-                      "min-w-0 flex-1 truncate text-[13px] text-ink",
+                      "min-w-0 flex-1 truncate text-sm text-ink",
                       me ? "font-bold" : "font-medium",
                     )}
                   >
@@ -200,7 +201,7 @@ function LeaderboardContent() {
                   <span
                     className={cn(
                       "numeric text-sm font-bold",
-                      me ? "text-primary-ink" : "text-ink",
+                      me ? "text-leaf-ink" : "text-ink",
                     )}
                   >
                     {format(row.metric_value)}
@@ -215,15 +216,6 @@ function LeaderboardContent() {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export default function LeaderboardPage() {
   return (

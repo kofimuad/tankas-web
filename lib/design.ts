@@ -16,45 +16,46 @@ export const STATUS: Record<IssueStatus, Swatch> = {
   open: {
     text: "text-status-open",
     dot: "bg-status-open",
-    soft: "bg-primary-soft",
+    soft: "bg-leaf-soft",
     label: "Open",
   },
   pending_review: {
     text: "text-status-review",
     dot: "bg-status-review",
-    soft: "bg-surface-2",
+    soft: "bg-gold-soft",
     label: "In review",
   },
   resolved: {
     text: "text-status-resolved",
     dot: "bg-status-resolved",
-    soft: "bg-surface-2",
+    soft: "bg-lagoon-soft",
     label: "Resolved",
   },
   rejected: {
     text: "text-status-rejected",
     dot: "bg-status-rejected",
-    soft: "bg-surface-2",
+    soft: "bg-danger-soft",
     label: "Rejected",
   },
 };
 
 export const PRIORITY: Record<Priority, Swatch> = {
   low: { text: "text-prio-low", dot: "bg-prio-low", soft: "bg-surface-2", label: "Low" },
-  medium: { text: "text-prio-med", dot: "bg-prio-med", soft: "bg-surface-2", label: "Medium" },
-  high: { text: "text-prio-high", dot: "bg-prio-high", soft: "bg-surface-2", label: "High" },
+  medium: { text: "text-prio-med", dot: "bg-prio-med", soft: "bg-ember-soft", label: "Medium" },
+  high: { text: "text-prio-high", dot: "bg-prio-high", soft: "bg-danger-soft", label: "High" },
 };
 
 export const DIFFICULTY: Record<Difficulty, Swatch> = {
-  easy: { text: "text-diff-easy", dot: "bg-diff-easy", soft: "bg-surface-2", label: "Easy" },
-  medium: { text: "text-diff-med", dot: "bg-diff-med", soft: "bg-surface-2", label: "Medium" },
-  hard: { text: "text-diff-hard", dot: "bg-diff-hard", soft: "bg-surface-2", label: "Hard" },
+  easy: { text: "text-diff-easy", dot: "bg-diff-easy", soft: "bg-leaf-soft", label: "Easy" },
+  medium: { text: "text-diff-med", dot: "bg-diff-med", soft: "bg-gold-soft", label: "Medium" },
+  hard: { text: "text-diff-hard", dot: "bg-diff-hard", soft: "bg-grape-soft", label: "Hard" },
 };
 
-export const TIER: Record<Tier, { label: string; ring: string; text: string }> = {
-  bronze: { label: "Bronze", ring: "ring-tier-bronze", text: "text-tier-bronze" },
-  silver: { label: "Silver", ring: "ring-tier-silver", text: "text-tier-silver" },
-  gold: { label: "Gold", ring: "ring-tier-gold", text: "text-tier-gold" },
+/** `fill` paints medals and avatars; `text` is the contrast-safe ink for words and icons. */
+export const TIER: Record<Tier, { label: string; ring: string; text: string; fill: string; onFill: string }> = {
+  bronze: { label: "Bronze", ring: "ring-tier-bronze", text: "text-tier-bronze-ink", fill: "bg-tier-bronze", onFill: "text-white" },
+  silver: { label: "Silver", ring: "ring-tier-silver", text: "text-tier-silver-ink", fill: "bg-tier-silver", onFill: "text-on-leaf" },
+  gold: { label: "Gold", ring: "ring-tier-gold", text: "text-tier-gold-ink", fill: "bg-tier-gold", onFill: "text-on-gold" },
 };
 
 const TIER_FLOOR: Record<Tier, number> = { bronze: 0, silver: 101, gold: 501 };
@@ -91,4 +92,33 @@ export function nextTierLabel(points: number): string | null {
 export const formatPoints = (n: number) => n.toLocaleString();
 
 export const formatKg = (n: number) =>
-  n >= 100 ? n.toFixed(1) : n.toFixed(n % 1 === 0 ? 0 : 1);
+  n >= 100
+    ? Math.round(n).toLocaleString()
+    : n.toFixed(n % 1 === 0 ? 0 : 1);
+
+/** Tone families for icon tiles, quest cards and badges. */
+export type Tone = "leaf" | "gold" | "ember" | "lagoon" | "grape";
+export const TONE: Record<Tone, { soft: string; ink: string; solid: string; on: string }> = {
+  leaf: { soft: "bg-leaf-soft", ink: "text-leaf-ink", solid: "bg-leaf", on: "text-on-leaf" },
+  gold: { soft: "bg-gold-soft", ink: "text-gold-ink", solid: "bg-gold", on: "text-on-gold" },
+  ember: { soft: "bg-ember-soft", ink: "text-ember-ink", solid: "bg-ember", on: "text-on-ember" },
+  lagoon: { soft: "bg-lagoon-soft", ink: "text-lagoon-ink", solid: "bg-lagoon", on: "text-on-lagoon" },
+  grape: { soft: "bg-grape-soft", ink: "text-grape-ink", solid: "bg-grape", on: "text-on-grape" },
+};
+
+export function initials(name: string) {
+  return name
+    .split(" ")
+    .map((p) => p[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+export function greeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 18) return "Good afternoon";
+  return "Good evening";
+}

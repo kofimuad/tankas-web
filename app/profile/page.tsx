@@ -16,6 +16,7 @@ import {
   tierForPoints,
 } from "@/lib/design";
 import { cn } from "@/lib/utils";
+import { initials } from "@/lib/design";
 
 const MENU: { href: string; icon: IconName; label: string }[] = [
   { href: "/collections", icon: "package", label: "My collections" },
@@ -46,13 +47,13 @@ function ProfileContent() {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 px-4 py-4 lg:px-8 lg:py-7">
       <header className="flex items-center justify-between">
-        <h1 className="font-display text-[26px] font-bold text-ink">Profile</h1>
+        <h1 className="font-display text-[26px] font-semibold text-ink">Profile</h1>
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
             type="button"
             aria-label="Settings"
-            className="grid size-10 place-items-center rounded-full border border-border bg-surface text-ink"
+            className="grid size-11 place-items-center rounded-full border-2 border-border bg-surface text-ink"
           >
             <Icon name="settings" size={18} />
           </button>
@@ -68,8 +69,8 @@ function ProfileContent() {
         >
           {initials(name)}
         </span>
-        <h2 className="font-display text-xl font-bold text-ink">{name}</h2>
-        <p className="text-xs text-ink-muted">
+        <h2 className="font-display text-[26px] font-semibold text-ink">{name}</h2>
+        <p className="text-sm font-semibold text-ink-muted">
           @{user.username} · joined{" "}
           {new Date(user.created_at).toLocaleDateString(undefined, {
             month: "short",
@@ -78,14 +79,14 @@ function ProfileContent() {
         </p>
         <span className="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5">
           <Icon name="medal" size={14} className={TIER[tier].text} />
-          <span className="text-xs font-semibold text-ink">
+          <span className="text-xs font-extrabold text-ink">
             {TIER[tier].label} tier
             {remaining && next ? ` · ${remaining} to ${next}` : ""}
           </span>
         </span>
       </section>
 
-      <section className="flex overflow-hidden rounded-lg border border-border bg-surface">
+      <section className="flex overflow-hidden tk-card">
         {[
           { value: user.total_points.toLocaleString(), label: "POINTS" },
           { value: formatKg(stats?.total_kg_collected ?? 0), label: "KG" },
@@ -99,14 +100,14 @@ function ProfileContent() {
             )}
           >
             <span className="numeric text-xl font-bold text-ink">{s.value}</span>
-            <span className="text-[10px] font-medium tracking-[0.05em] text-ink-muted">
+            <span className="text-xs font-medium tracking-[0.05em] text-ink-muted">
               {s.label}
             </span>
           </div>
         ))}
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-border bg-surface">
+      <section className="overflow-hidden tk-card">
         {MENU.map((item) => (
           <Link
             key={item.href}
@@ -132,15 +133,6 @@ function ProfileContent() {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export default function ProfilePage() {
   return (

@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/icon";
 import { publicApi } from "@/lib/api";
 import { TIER, formatKg } from "@/lib/design";
 import { cn } from "@/lib/utils";
+import { initials } from "@/lib/design";
 
 function WarriorProfile({ userId }: { userId: string }) {
   const router = useRouter();
@@ -34,7 +35,7 @@ function WarriorProfile({ userId }: { userId: string }) {
         <p className="text-sm text-ink-muted">That warrior could not be found.</p>
         <button
           onClick={() => router.push("/warriors")}
-          className="text-xs font-semibold text-primary-ink"
+          className="text-xs font-extrabold text-leaf-ink"
         >
           Back to warriors
         </button>
@@ -50,7 +51,7 @@ function WarriorProfile({ userId }: { userId: string }) {
       <button
         onClick={() => router.back()}
         aria-label="Go back"
-        className="grid size-9.5 place-items-center rounded-full border border-border bg-surface text-ink"
+        className="grid size-11 place-items-center rounded-full border-2 border-border bg-surface text-ink"
       >
         <Icon name="back" size={18} />
       </button>
@@ -64,13 +65,13 @@ function WarriorProfile({ userId }: { userId: string }) {
         >
           {initials(name)}
         </span>
-        <h1 className="font-display text-xl font-bold text-ink">{name}</h1>
-        <p className="text-xs text-ink-muted">
+        <h1 className="font-display text-[26px] font-semibold text-ink">{name}</h1>
+        <p className="text-sm font-semibold text-ink-muted">
           @{warrior.username} · rank #{warrior.rank}
         </p>
         <span className="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5">
           <Icon name="medal" size={14} className={TIER[tier]?.text} />
-          <span className="text-xs font-semibold text-ink">
+          <span className="text-xs font-extrabold text-ink">
             {TIER[tier]?.label ?? "Bronze"} tier ·{" "}
             {warrior.total_points.toLocaleString()} pts
           </span>
@@ -98,15 +99,6 @@ function WarriorProfile({ userId }: { userId: string }) {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export default function WarriorPage({
   params,

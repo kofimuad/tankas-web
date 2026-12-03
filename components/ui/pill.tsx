@@ -17,13 +17,13 @@ export function Pill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-[5px] text-[11px] font-semibold tracking-[0.01em]",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[5px] text-xs font-extrabold leading-4",
         soft,
         text,
         className,
       )}
     >
-      <span className={cn("size-1.5 shrink-0 rounded-full", dot)} />
+      <span className={cn("size-2 shrink-0 rounded-full", dot)} />
       {label}
     </span>
   );

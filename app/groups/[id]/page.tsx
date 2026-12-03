@@ -16,6 +16,7 @@ import {
   type Group,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { initials } from "@/lib/design";
 
 function apiError(err: unknown, fallback: string) {
   return (
@@ -123,15 +124,15 @@ function GroupContent({ groupId }: { groupId: string }) {
         <button
           onClick={() => router.back()}
           aria-label="Go back"
-          className="grid size-9.5 shrink-0 place-items-center rounded-full border border-border bg-surface text-ink"
+          className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-border bg-surface text-ink"
         >
           <Icon name="back" size={18} />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-lg font-bold text-ink">
+          <h1 className="truncate font-display text-[21px] font-semibold text-ink">
             {issue?.title ?? "Cleanup group"}
           </h1>
-          <p className="text-xs text-ink-muted">
+          <p className="text-sm font-semibold text-ink-muted">
             {group.member_count} volunteer{group.member_count === 1 ? "" : "s"}
             {isLeader ? " · you lead this group" : ""}
           </p>
@@ -140,15 +141,15 @@ function GroupContent({ groupId }: { groupId: string }) {
           <Link
             href={`/issues/${group.issue_id}`}
             aria-label="Open the issue"
-            className="grid size-9.5 shrink-0 place-items-center rounded-full border border-border bg-surface text-ink"
+            className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-border bg-surface text-ink"
           >
             <Icon name="forward" size={16} />
           </Link>
         )}
       </header>
 
-      <section className="overflow-hidden rounded-lg border border-border bg-surface">
-        <p className="border-b border-border px-3.5 py-3 text-[10px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+      <section className="overflow-hidden tk-card">
+        <p className="border-b border-border px-3.5 py-3 text-xs font-extrabold uppercase tracking-[0.06em] text-ink-muted">
           Members
         </p>
         {group.members.map((m) => {
@@ -158,20 +159,20 @@ function GroupContent({ groupId }: { groupId: string }) {
               key={m.volunteer_id}
               className="flex items-center gap-3 border-b border-border px-3.5 py-3 last:border-b-0"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-2 text-[11px] font-semibold text-ink-muted">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-extrabold text-ink-muted">
                 {initials(m.display_name || m.username)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold text-ink">
+                <span className="block truncate text-sm font-extrabold text-ink">
                   {m.user_id === user?.id ? "You" : m.display_name || m.username}
                 </span>
-                <span className="block text-[11px] text-ink-muted">
+                <span className="block text-sm font-semibold text-ink-muted">
                   @{m.username}
                 </span>
               </span>
 
               {m.is_leader && (
-                <span className="flex shrink-0 items-center gap-1 rounded-full bg-primary-soft px-2 py-1 text-[10px] font-semibold text-primary-ink">
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-leaf-soft px-2 py-1 text-xs font-extrabold text-leaf-ink">
                   <Icon name="medal" size={11} />
                   Leader
                 </span>
@@ -193,9 +194,9 @@ function GroupContent({ groupId }: { groupId: string }) {
                     )
                   }
                   className={cn(
-                    "grid size-6 shrink-0 place-items-center rounded-sm border transition-colors",
+                    "grid size-6 shrink-0 place-items-center rounded-[7px] border-2 transition-colors",
                     checked
-                      ? "border-primary bg-primary text-on-primary"
+                      ? "border-leaf-edge bg-leaf text-on-leaf"
                       : "border-border bg-surface text-transparent",
                   )}
                 >
@@ -211,7 +212,7 @@ function GroupContent({ groupId }: { groupId: string }) {
         <button
           onClick={() => confirm.mutate()}
           disabled={busy}
-          className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary disabled:opacity-60"
+          className="tk-btn tk-btn-leaf w-full"
         >
           <Icon name="check" size={18} />
           {confirm.isPending ? "Confirming…" : "Confirm I took part"}
@@ -234,7 +235,7 @@ function GroupContent({ groupId }: { groupId: string }) {
           <button
             onClick={() => photoInput.current?.click()}
             disabled={busy}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary disabled:opacity-60"
+            className="tk-btn tk-btn-leaf w-full"
           >
             <Icon name="camera" size={18} />
             {complete.isPending ? "Uploading…" : "Upload proof & complete"}
@@ -243,7 +244,7 @@ function GroupContent({ groupId }: { groupId: string }) {
           <button
             onClick={() => verify.mutate()}
             disabled={busy || verified.length === 0}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-md border border-border bg-surface text-[15px] font-semibold text-ink disabled:opacity-50"
+            className="tk-btn tk-btn-secondary w-full"
           >
             <Icon name="users" size={18} />
             {verify.isPending
@@ -251,8 +252,8 @@ function GroupContent({ groupId }: { groupId: string }) {
               : `Verify ${verified.length} volunteer${verified.length === 1 ? "" : "s"}`}
           </button>
 
-          <details className="rounded-lg border border-border bg-surface">
-            <summary className="cursor-pointer px-3.5 py-3 text-[13px] font-semibold text-ink">
+          <details className="tk-card">
+            <summary className="cursor-pointer px-3.5 py-3 text-sm font-extrabold text-ink">
               Transfer leadership
             </summary>
             <div className="space-y-2 px-3.5 pb-3.5">
@@ -263,9 +264,9 @@ function GroupContent({ groupId }: { groupId: string }) {
                     key={m.user_id}
                     onClick={() => setTransferTo(m.user_id)}
                     className={cn(
-                      "flex w-full items-center gap-2.5 rounded-md border px-3 py-2.5 text-left text-[13px] transition-colors",
+                      "flex w-full items-center gap-2.5 rounded-md border-2 px-3 py-2.5 text-left text-sm transition-colors",
                       transferTo === m.user_id
-                        ? "border-primary bg-primary-soft text-primary-ink"
+                        ? "border-leaf-edge bg-leaf-soft text-leaf-ink"
                         : "border-border text-ink",
                     )}
                   >
@@ -276,7 +277,7 @@ function GroupContent({ groupId }: { groupId: string }) {
               <button
                 onClick={() => transferTo && transfer.mutate(transferTo)}
                 disabled={!transferTo || busy}
-                className="h-11 w-full rounded-md bg-surface-2 text-xs font-semibold text-ink disabled:opacity-50"
+                className="tk-btn tk-btn-sm tk-btn-secondary w-full"
               >
                 {transfer.isPending ? "Transferring…" : "Confirm transfer"}
               </button>
@@ -288,15 +289,6 @@ function GroupContent({ groupId }: { groupId: string }) {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export default function GroupPage({
   params,

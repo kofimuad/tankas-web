@@ -27,6 +27,7 @@ import {
   type Pledge,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { initials } from "@/lib/design";
 
 function apiError(err: unknown, fallback: string) {
   return (
@@ -113,7 +114,7 @@ function IssueDetail({ issueId }: { issueId: string }) {
 
   return (
     <div className="mx-auto w-full max-w-2xl pb-[calc(var(--tabbar-height)+5.5rem)] lg:pb-8">
-      <div className="relative h-62 w-full bg-surface-2 lg:rounded-b-xl lg:overflow-hidden">
+      <div className="relative h-[280px] w-full bg-surface-2 lg:mt-6 lg:overflow-hidden lg:rounded-xl">
         {issue.picture_url && (
           <Image
             src={issue.picture_url}
@@ -128,13 +129,13 @@ function IssueDetail({ issueId }: { issueId: string }) {
         <button
           onClick={() => router.back()}
           aria-label="Go back"
-          className="glass absolute left-4 top-4 grid size-9.5 place-items-center rounded-full text-ink"
+          className="absolute left-4 top-4 grid size-11 place-items-center rounded-full bg-surface text-ink shadow-float"
         >
-          <Icon name="back" size={18} />
+          <Icon name="back" size={22} />
         </button>
       </div>
 
-      <div className="space-y-5 px-4 py-4.5 lg:px-0">
+      <div className="relative -mt-6 space-y-5 rounded-t-xl bg-canvas px-4 pb-4 pt-5 lg:mt-0 lg:px-0">
         <div className="flex flex-wrap gap-1.5">
           <Pill label={status.label} {...swatch(status)} />
           {priority && (
@@ -143,40 +144,45 @@ function IssueDetail({ issueId }: { issueId: string }) {
           {difficulty && <Pill label={difficulty.label} {...swatch(difficulty)} />}
         </div>
 
-        <div className="flex items-start justify-between gap-4">
-          <h1 className="font-display text-2xl font-bold leading-tight text-ink">
+        <div>
+          <h1 className="font-display text-[26px] font-semibold leading-[30px] text-ink">
             {issue.title}
           </h1>
-          <span className="shrink-0 text-right">
-            <span className="numeric block text-xl font-bold text-primary-ink">
-              {issue.points_assigned}
-            </span>
-            <span className="block text-[10px] text-ink-muted">points</span>
-          </span>
+          {issue.display_name && (
+            <p className="mt-1 text-sm font-semibold text-ink-muted">
+              Reported by {issue.display_name}
+            </p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <RewardTile value={`+${issue.points_assigned}`} label="pts for the crew" tone="bg-leaf-soft" ink="text-leaf-ink" />
+          <RewardTile value="GHS 2" label="per kg collected" tone="bg-gold-soft" ink="text-gold-ink" />
+          <RewardTile
+            value={issue.ai_confidence_score ? `${Math.round(issue.ai_confidence_score * 100)}%` : "—"}
+            label="AI confidence"
+            tone="bg-lagoon-soft"
+            ink="text-lagoon-ink"
+          />
         </div>
 
         {issue.description && (
-          <p className="text-sm leading-relaxed text-ink-muted">
+          <p className="text-base font-medium leading-relaxed text-ink-muted">
             {issue.description}
           </p>
         )}
 
         {labels.length > 0 && (
-          <section className="space-y-2.5 rounded-lg border border-border bg-surface p-3.5">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.06em] text-ink-muted">
-              <Icon name="scan" size={15} className="text-primary-ink" />
-              AI DETECTION
-              {issue.ai_confidence_score ? (
-                <span className="ml-auto font-normal">
-                  {Math.round(issue.ai_confidence_score * 100)}% confidence
-                </span>
-              ) : null}
+          <section className="space-y-2">
+            <p className="flex items-center gap-1.5 text-sm font-extrabold text-ink">
+              <Icon name="ai" size={18} className="text-grape-ink" />
+              What the photo shows
             </p>
             <div className="flex flex-wrap gap-1.5">
               {labels.map((label) => (
                 <span
                   key={label}
-                  className="rounded-full bg-surface-2 px-2.5 py-1.5 text-[11px] font-medium text-ink"
+                  className="rounded-full bg-grape-soft px-2.5 py-1.5 text-xs font-extrabold capitalize text-grape-ink"
                 >
                   {label}
                 </span>
@@ -187,36 +193,36 @@ function IssueDetail({ issueId }: { issueId: string }) {
 
         {pledges.length > 0 && (
           <section className="space-y-2.5">
-            <h2 className="font-display text-base font-semibold text-ink">
+            <h2 className="font-display text-[21px] font-semibold text-ink">
               Pledges
             </h2>
             {pledges.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center gap-2.5 rounded-md border border-border bg-surface p-3"
+                className="tk-card flex items-center gap-3 p-3"
               >
-                <span className="grid size-8.5 shrink-0 place-items-center rounded-sm bg-primary-soft">
+                <span className="grid size-11 shrink-0 place-items-center rounded-md bg-grape-soft">
                   <Icon
-                    name={p.pledge_type === "money" ? "money" : "package"}
-                    size={16}
-                    className="text-primary-ink"
+                    name={p.pledge_type === "money" ? "money" : p.pledge_type === "volunteer" ? "users" : "package"}
+                    size={22}
+                    className="text-grape-ink"
                   />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-semibold text-ink">
+                  <span className="block truncate text-base font-extrabold text-ink">
                     {p.description || p.pledge_type}
                   </span>
-                  <span className="block text-[11px] capitalize text-ink-muted">
+                  <span className="block text-sm font-semibold capitalize text-ink-muted">
                     {p.pledger_name ? `${p.pledger_name} · ` : ""}
                     {p.pledge_type}
                   </span>
                 </span>
                 <span
                   className={cn(
-                    "shrink-0 text-[11px] font-semibold capitalize",
+                    "shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold capitalize",
                     p.status === "fulfilled"
-                      ? "text-status-open"
-                      : "text-status-review",
+                      ? "bg-lagoon-soft text-lagoon-ink"
+                      : "bg-gold-soft text-gold-ink",
                   )}
                 >
                   {p.status}
@@ -227,7 +233,7 @@ function IssueDetail({ issueId }: { issueId: string }) {
         )}
 
         <section className="space-y-3">
-          <h2 className="font-display text-base font-semibold text-ink">
+          <h2 className="font-display text-[21px] font-semibold text-ink">
             Comments{comments.length ? ` (${comments.length})` : ""}
           </h2>
 
@@ -236,28 +242,29 @@ function IssueDetail({ issueId }: { issueId: string }) {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Add a comment…"
-              className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3.5 py-2.5 text-[13px] text-ink outline-none placeholder:text-ink-muted"
+              aria-label="Comment"
+              className="tk-field min-w-0 flex-1 text-base font-semibold text-ink outline-none placeholder:font-medium placeholder:text-ink-muted"
             />
             <button
               type="submit"
               disabled={!draft.trim()}
               aria-label="Post comment"
-              className="grid size-10.5 shrink-0 place-items-center rounded-md bg-primary text-on-primary disabled:opacity-40"
+              className="tk-btn tk-btn-leaf size-[52px] shrink-0 px-0"
             >
-              <Icon name="send" size={16} />
+              <Icon name="send" size={20} />
             </button>
           </form>
 
           {comments.map((c) => (
             <div key={c.comment_id} className="flex gap-2.5">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-[11px] font-semibold text-ink-muted">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-leaf-soft text-xs font-extrabold text-leaf-ink">
                 {initials(c.author.display_name || c.author.username)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold text-ink">
+                <span className="block text-sm font-extrabold text-ink">
                   {c.author.display_name || c.author.username}
                 </span>
-                <span className="block text-[13px] leading-relaxed text-ink-muted">
+                <span className="block text-base leading-relaxed text-ink-muted">
                   {c.content}
                 </span>
               </span>
@@ -269,26 +276,27 @@ function IssueDetail({ issueId }: { issueId: string }) {
       {/* Sticky action bar — the primary intent of the screen. */}
       {/* Pinned above the tab bar, not under it: both were fixed to bottom-0
           and the nav (z-50) won, hiding these controls entirely. */}
-      <div className="fixed inset-x-0 bottom-[var(--tabbar-height)] z-40 flex items-center gap-2.5 border-t border-border bg-surface px-4 pb-3.5 pt-3.5 lg:static lg:bottom-auto lg:border-0 lg:bg-transparent lg:px-0 lg:pt-2">
+      <div className="fixed inset-x-0 bottom-[var(--tabbar-height)] z-40 flex items-center gap-2.5 bg-surface px-4 pb-3 pt-3 shadow-float lg:static lg:bottom-auto lg:bg-transparent lg:px-0 lg:pt-2 lg:shadow-none">
         <button
           type="button"
           onClick={() => setPledgeOpen(true)}
           aria-label="Make a pledge"
-          className="grid size-13 shrink-0 place-items-center rounded-md bg-surface-2 text-ink"
+          className="tk-btn tk-btn-secondary shrink-0"
         >
-          <Icon name="heart" size={20} />
+          <Icon name="pledge" size={20} />
+          <span className="hidden min-[380px]:inline">Pledge</span>
         </button>
         <button
           onClick={join}
           disabled={joining || issue.status === "resolved"}
-          className="flex h-13 flex-1 items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="tk-btn tk-btn-ember flex-1"
         >
-          <Icon name="users" size={18} />
+          <Icon name="users" size={20} />
           {issue.status === "resolved"
             ? "Already resolved"
             : joining
               ? "Joining…"
-              : "Join cleanup"}
+              : `Join cleanup · +${issue.points_assigned} pts`}
         </button>
       </div>
 
@@ -353,23 +361,23 @@ function PledgeDialog({
       role="dialog"
       aria-modal="true"
       aria-label="Make a pledge"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <form
         onClick={(e) => e.stopPropagation()}
         onSubmit={submit}
-        className="w-full max-w-md space-y-4 rounded-t-xl bg-surface p-5 sm:rounded-xl"
+        className="w-full max-w-md space-y-4 rounded-t-xl bg-surface p-5 pb-8 sm:rounded-xl sm:pb-5"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-ink">
+          <h2 className="font-display text-[21px] font-semibold text-ink">
             Make a pledge
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="grid size-8 place-items-center rounded-full bg-surface-2 text-ink"
+            className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink"
           >
             <Icon name="close" size={16} />
           </button>
@@ -383,9 +391,9 @@ function PledgeDialog({
               aria-pressed={type === t}
               onClick={() => setType(t)}
               className={cn(
-                "rounded-md border py-2.5 text-xs font-semibold capitalize transition-colors",
+                "rounded-md border-2 py-3 text-sm font-extrabold capitalize transition-colors",
                 type === t
-                  ? "border-primary bg-primary-soft text-primary-ink"
+                  ? "border-leaf-edge bg-leaf-soft text-leaf-ink"
                   : "border-border bg-surface text-ink-muted",
               )}
             >
@@ -396,36 +404,36 @@ function PledgeDialog({
 
         {type === "money" && (
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-              AMOUNT (GHS)
+            <span className="text-sm font-extrabold text-ink">
+              Amount (GHS)
             </span>
             <input
               type="number"
               min="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="rounded-md border border-border bg-surface px-3.5 py-3 text-sm text-ink outline-none"
+              className="tk-field text-base font-semibold text-ink outline-none"
             />
           </label>
         )}
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-            DESCRIPTION
+          <span className="text-sm font-extrabold text-ink">
+            Description
           </span>
           <textarea
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="What are you pledging?"
-            className="resize-none rounded-md border border-border bg-surface px-3.5 py-3 text-sm text-ink outline-none placeholder:text-ink-muted"
+            className="tk-field resize-none py-3 text-base font-semibold text-ink outline-none placeholder:font-medium placeholder:text-ink-muted"
           />
         </label>
 
         <button
           type="submit"
           disabled={saving}
-          className="h-12 w-full rounded-md bg-primary text-sm font-semibold text-on-primary disabled:opacity-60"
+          className="tk-btn tk-btn-leaf w-full"
         >
           {saving ? "Saving…" : "Confirm pledge"}
         </button>
@@ -440,14 +448,13 @@ const swatch = (s: { text: string; dot: string; soft: string }) => ({
   soft: s.soft,
 });
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+function RewardTile({ value, label, tone, ink }: { value: string; label: string; tone: string; ink: string }) {
+  return (
+    <div className={cn("rounded-md p-2.5", tone)}>
+      <span className={cn("numeric block text-[22px] font-semibold leading-7", ink)}>{value}</span>
+      <span className="block text-xs font-extrabold text-ink">{label}</span>
+    </div>
+  );
 }
 
 export default function IssueDetailPage({

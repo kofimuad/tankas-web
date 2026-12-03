@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { EmptyCard, PageHeader } from "@/components/ui/page-header";
+import { TONE, type Tone } from "@/lib/design";
 import { toast } from "sonner";
 import { AuthGuard } from "@/components/auth-guard";
 import { AppShell } from "@/components/app-shell";
@@ -102,140 +104,116 @@ function WalletContent() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4.5 px-4 py-4 lg:px-8 lg:py-7">
-      <header className="flex items-center gap-3">
+    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-4 lg:px-8 lg:py-7">
+      <PageHeader title="Wallet" />
+
+      <section className="flex flex-col gap-2.5 rounded-xl bg-forest p-5 text-on-forest">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs font-extrabold uppercase tracking-[0.06em] text-on-forest-muted">
+            Your points
+          </p>
+          <Icon name="wallet" size={22} className="text-on-forest-muted" />
+        </div>
+        <p className="flex items-baseline gap-2">
+          <span className="numeric text-[44px] font-bold leading-none">
+            {balance.toLocaleString()}
+          </span>
+          <span className="text-sm font-extrabold text-on-forest-muted">pts</span>
+        </p>
+        <p className="text-sm font-bold text-on-forest-muted">
+          Worth <span className="text-gold">GHS {cashValue}</span> · {Math.round(1 / rate)} pts = GHS 1
+        </p>
         <button
           type="button"
-          onClick={() => router.back()}
-          aria-label="Go back"
-          className="grid size-9.5 place-items-center rounded-full border border-border bg-surface text-ink lg:hidden"
+          onClick={() => setTab("cash")}
+          className="tk-btn tk-btn-gold mt-1.5 w-full"
         >
-          <Icon name="back" size={18} />
+          <Icon name="momo" size={20} />
+          Cash out to MoMo
         </button>
-        <h1 className="font-display text-[22px] font-bold text-ink">Rewards</h1>
-      </header>
-
-      <section className="flex flex-col gap-4 rounded-xl bg-ink-surface p-4.5">
-        <div className="flex items-start justify-between">
-          <div className="flex flex-col gap-0.5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-white/55">
-              Available balance
-            </p>
-            <p className="flex items-baseline gap-1.5">
-              <span className="numeric text-[32px] font-bold leading-none text-white">
-                {balance.toLocaleString()}
-              </span>
-              <span className="text-[13px] text-white/55">pts</span>
-            </p>
-            <p className="text-xs text-primary">
-              ≈ GHS {cashValue} at {Math.round(1 / rate)} pts / GHS 1
-            </p>
-          </div>
-          <span className="grid size-11 place-items-center rounded-full bg-white/10">
-            <Icon name="wallet" size={20} className="text-primary" />
-          </span>
-        </div>
-
-        <div className="flex gap-2">
-          {(
-            [
-              { key: "catalog", label: "Catalog", icon: "gift" },
-              { key: "cash", label: "Cash out", icon: "phone" },
-            ] as const
-          ).map((t) => (
-            <button
-              key={t.key}
-              onClick={() => setTab(t.key)}
-              className={cn(
-                "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-md text-[13px] font-semibold transition-colors",
-                tab === t.key
-                  ? "bg-primary text-on-primary"
-                  : "bg-white/8 text-white",
-              )}
-            >
-              <Icon name={t.icon} size={16} />
-              {t.label}
-            </button>
-          ))}
-        </div>
       </section>
+
+      <div className="tk-seg" role="tablist" aria-label="Wallet view">
+        {(
+          [
+            { key: "catalog", label: "Spend points" },
+            { key: "cash", label: "Cash out" },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.key}
+            role="tab"
+            aria-selected={tab === t.key}
+            onClick={() => setTab(t.key)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
       {tab === "catalog" ? (
         rewards.length ? (
-          <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {rewards.map((reward) => {
               const affordable =
                 reward.is_available && balance >= reward.cost_in_points;
+              const tone = toneFor(reward);
               return (
                 <div
                   key={reward.id}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg border border-border bg-surface p-3.5",
+                    "tk-card flex flex-col gap-2 p-3",
                     !reward.is_available && "opacity-60",
                   )}
                 >
-                  <span className="grid size-11.5 shrink-0 place-items-center rounded-md bg-surface-2">
-                    <Icon name={iconFor(reward)} size={20} className="text-ink" />
+                  <span className={cn("grid h-24 place-items-center rounded-md", TONE[tone].soft)}>
+                    <Icon name={iconFor(reward)} size={40} className={TONE[tone].ink} />
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-ink">{reward.name}</p>
-                    {reward.description && (
-                      <p className="truncate text-[11px] text-ink-muted">
-                        {reward.description}
-                      </p>
-                    )}
-                    <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-primary-ink">
-                      <Icon name="zap" size={12} />
-                      {reward.cost_in_points.toLocaleString()} pts
+                  <p className="font-display text-[17px] font-semibold leading-[22px] text-ink">
+                    {reward.name}
+                  </p>
+                  {reward.description && (
+                    <p className="line-clamp-2 text-sm font-semibold text-ink-muted">
+                      {reward.description}
                     </p>
-                  </div>
+                  )}
+                  <p className="mt-auto flex items-center gap-1 text-sm font-extrabold text-leaf-ink">
+                    <Icon name="zap" size={14} />
+                    {reward.cost_in_points.toLocaleString()} pts
+                  </p>
                   <button
                     onClick={() => redeem(reward)}
                     disabled={!affordable || busy}
                     className={cn(
-                      "shrink-0 rounded-full px-3.5 py-2.5 text-xs font-semibold transition-opacity",
-                      affordable
-                        ? "bg-primary text-on-primary hover:opacity-90"
-                        : "bg-surface-2 text-ink-muted",
+                      "tk-btn tk-btn-sm w-full",
+                      affordable ? "tk-btn-leaf" : "tk-btn-secondary",
                     )}
                   >
+                    <Icon name={affordable ? "gift" : "lock"} size={18} />
                     {!reward.is_available
                       ? "Sold out"
                       : affordable
                         ? "Redeem"
-                        : "Not enough"}
+                        : "Need more"}
                   </button>
                 </div>
               );
             })}
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-14 text-center">
-            <Icon name="gift" size={26} className="text-ink-muted" />
-            <p className="text-sm text-ink-muted">
-              No rewards available right now.
-            </p>
-          </div>
+          <EmptyCard icon="gift">No rewards available right now.</EmptyCard>
         )
       ) : (
         <form onSubmit={withdraw} className="space-y-4">
           <fieldset className="space-y-2">
-            <legend className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-              PROVIDER
-            </legend>
-            <div className="flex gap-2">
+            <legend className="text-sm font-extrabold text-ink">Provider</legend>
+            <div className="tk-seg">
               {MOMO_PROVIDERS.map((p) => (
                 <button
                   key={p.key}
                   type="button"
                   aria-pressed={provider === p.key}
                   onClick={() => setProvider(p.key)}
-                  className={cn(
-                    "flex-1 rounded-md border py-2.5 text-xs font-semibold transition-colors",
-                    provider === p.key
-                      ? "border-primary bg-primary-soft text-primary-ink"
-                      : "border-border bg-surface text-ink-muted",
-                  )}
                 >
                   {p.label}
                 </button>
@@ -244,54 +222,70 @@ function WalletContent() {
           </fieldset>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-              MOMO NUMBER
+            <span className="text-sm font-extrabold text-ink">MoMo number</span>
+            <span className="tk-field">
+              <Icon name="phone" size={20} className="shrink-0 text-ink-muted" />
+              <input
+                inputMode="tel"
+                value={momoNumber}
+                onChange={(e) => setMomoNumber(e.target.value)}
+                placeholder="024 123 4567"
+                className="min-w-0 flex-1 bg-transparent text-base font-semibold text-ink outline-none placeholder:font-medium placeholder:text-ink-muted"
+              />
             </span>
-            <input
-              inputMode="tel"
-              value={momoNumber}
-              onChange={(e) => setMomoNumber(e.target.value)}
-              placeholder="024 123 4567"
-              className="rounded-md border border-border bg-surface px-3.5 py-3.5 text-sm text-ink outline-none placeholder:text-ink-muted"
-            />
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="flex items-center justify-between text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
-              POINTS TO CASH OUT
-              <span className="text-primary-ink">
-                = GHS {(points * rate).toFixed(2)}
-              </span>
+            <span className="text-sm font-extrabold text-ink">Points to cash out</span>
+            <span className="tk-field">
+              <Icon name="zap" size={20} className="shrink-0 text-leaf-ink" />
+              <input
+                type="number"
+                min={MIN_WITHDRAWAL_POINTS}
+                max={balance}
+                step={100}
+                value={points}
+                onChange={(e) => setPoints(Number(e.target.value))}
+                className="min-w-0 flex-1 bg-transparent text-base font-semibold text-ink outline-none"
+              />
             </span>
-            <input
-              type="number"
-              min={MIN_WITHDRAWAL_POINTS}
-              max={balance}
-              step={100}
-              value={points}
-              onChange={(e) => setPoints(Number(e.target.value))}
-              className="rounded-md border border-border bg-surface px-3.5 py-3.5 text-sm text-ink outline-none"
-            />
           </label>
 
-          <p className="flex items-start gap-2.5 rounded-md bg-surface-2 p-3 text-xs leading-relaxed text-ink-muted">
-            <Icon name="info" size={15} className="mt-px shrink-0" />
-            Minimum {MIN_WITHDRAWAL_POINTS.toLocaleString()} points per
-            withdrawal. Payouts are processed through Paystack.
-          </p>
+          <div className="flex items-center gap-3 rounded-lg bg-gold-soft p-3.5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold text-on-gold">
+              <Icon name="cedi" size={22} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-[17px] font-semibold text-ink">
+                You&apos;ll get GHS {(points * rate).toFixed(2)}
+              </span>
+              <span className="block text-sm font-semibold text-ink-muted">
+                Minimum {MIN_WITHDRAWAL_POINTS.toLocaleString()} pts. Paid through Paystack.
+              </span>
+            </span>
+          </div>
 
           <button
             type="submit"
             disabled={!canWithdraw || busy}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary text-[15px] font-semibold text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="tk-btn tk-btn-gold w-full"
           >
-            <Icon name="phone" size={17} />
+            <Icon name="momo" size={20} />
             {busy ? "Requesting…" : "Withdraw to MoMo"}
           </button>
         </form>
       )}
     </div>
   );
+}
+
+function toneFor(reward: Reward): Tone {
+  const t = `${reward.reward_type ?? ""} ${reward.name}`.toLowerCase();
+  if (t.includes("airtime")) return "lagoon";
+  if (t.includes("data")) return "grape";
+  if (t.includes("food") || t.includes("voucher")) return "ember";
+  if (t.includes("cash") || t.includes("money")) return "gold";
+  return "leaf";
 }
 
 export default function RedeemPage() {

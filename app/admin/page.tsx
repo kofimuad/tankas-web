@@ -30,10 +30,10 @@ function AdminOverview() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-4 lg:px-8 lg:py-7">
       <header>
-        <h1 className="font-display text-[26px] font-bold text-ink">
+        <h1 className="font-display text-[26px] font-semibold text-ink">
           Admin overview
         </h1>
-        <p className="text-xs text-ink-muted">Platform health at a glance.</p>
+        <p className="text-sm font-semibold text-ink-muted">Platform health at a glance.</p>
       </header>
 
       {isPending || !data ? (
@@ -76,7 +76,7 @@ function AdminOverview() {
           </div>
 
           <section className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-lg border border-border bg-surface p-4">
+            <div className="tk-card p-4">
               <h2 className="mb-3 font-display text-[15px] font-semibold text-ink">
                 Users by tier
               </h2>
@@ -96,7 +96,7 @@ function AdminOverview() {
                         </div>
                         <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
                           <div
-                            className="h-full rounded-full bg-primary"
+                            className="h-full rounded-full bg-leaf"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -107,7 +107,7 @@ function AdminOverview() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-surface p-4">
+            <div className="flex flex-col gap-2.5 tk-card p-4">
               <h2 className="font-display text-[15px] font-semibold text-ink">
                 Jump to
               </h2>
@@ -125,7 +125,7 @@ function AdminOverview() {
                     size={17}
                     className="text-ink"
                   />
-                  <span className="flex-1 text-[13px] font-medium text-ink">
+                  <span className="flex-1 text-sm font-bold text-ink">
                     {l.label}
                   </span>
                   <Icon name="forward" size={15} className="text-ink-muted" />

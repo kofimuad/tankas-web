@@ -44,7 +44,7 @@ export default function LoginPage() {
       footer={
         <>
           <span className="text-ink-muted">New to Tankas?</span>
-          <Link href="/signup" className="font-bold text-primary-ink">
+          <Link href="/signup" className="font-bold text-leaf-ink">
             Create an account
           </Link>
         </>

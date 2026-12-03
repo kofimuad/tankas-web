@@ -4,30 +4,39 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { IssueCard } from "@/components/issue-card";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { Logo, LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { formatKg } from "@/lib/design";
+import { TONE, formatKg, type Tone } from "@/lib/design";
 import {
   issuesApi,
   publicApi,
   type Issue,
   type PlatformStats,
 } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
-const STEPS: { icon: IconName; title: string; body: string }[] = [
+// Rewards mirror the backend: 15 pts per report, 10–60 per cleanup, GHS 2/kg.
+const STEPS: { icon: IconName; title: string; body: string; reward: string; tone: Tone }[] = [
   {
     icon: "camera",
-    title: "Snap",
-    body: "Photograph waste where you find it. Location and category are read from the photo automatically.",
+    title: "Report it",
+    body: "Snap a photo. AI spots the waste, estimates the weight and pins it on the map.",
+    reward: "+15 pts per report",
+    tone: "leaf",
   },
   {
     icon: "users",
-    title: "Clean",
-    body: "Join a cleanup group, or start one. Points are split across everyone who turns up and is verified.",
+    title: "Clean it up",
+    body: "Join or lead a crew. Crew members verify the after photo, then points go out.",
+    reward: "10–60 pts per cleanup",
+    tone: "lagoon",
   },
   {
-    icon: "wallet",
-    title: "Earn",
-    body: "Turn points into mobile money or rewards. Harder, higher-priority jobs are worth more.",
+    icon: "recycle",
+    title: "Collect it",
+    body: "Bring plastic and metal to a depot. It is weighed and paid to your MoMo.",
+    reward: "GHS 2 per kg",
+    tone: "gold",
   },
 ];
 
@@ -49,97 +58,108 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-canvas">
-      <header className="sticky top-0 z-40 border-b border-border bg-canvas/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-sm bg-primary">
-              <Icon name="leaf" size={18} className="text-on-primary" />
-            </span>
-            <span className="font-display text-lg font-extrabold tracking-[-0.02em] text-ink sm:text-xl">
-              Tankas
-            </span>
+      <div className="bg-forest text-on-forest">
+        <header className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <Link href="/" aria-label="Tankas home" className="shrink-0">
+            <Logo size={34} />
           </Link>
-          {/* These are flex children, so without shrink-0 + whitespace-nowrap
-              they get squeezed below their text width and the labels wrap onto
-              two lines. Nowrap alone would then overflow horizontally at 320px,
-              so the type and padding step down on small screens too. */}
-          <nav className="flex shrink-0 items-center gap-1 sm:gap-2.5">
-            <ThemeToggle className="hidden sm:grid" />
+          <nav className="flex shrink-0 items-center gap-2">
+            <ThemeToggle className="hidden border-white/15 bg-white/10 text-on-forest hover:bg-white/15 sm:grid" />
             <Link
               href="/login"
-              className="shrink-0 whitespace-nowrap rounded-full px-2 py-2.5 text-xs font-semibold text-ink sm:px-3 sm:text-[13px]"
+              className="tk-btn tk-btn-sm tk-btn-on-dark hidden min-[380px]:inline-flex"
             >
-              Sign in
+              Log in
             </Link>
-            <Link
-              href="/signup"
-              className="shrink-0 whitespace-nowrap rounded-full bg-primary px-3 py-2.5 text-xs font-semibold text-on-primary transition-opacity hover:opacity-90 sm:px-4 sm:text-[13px]"
-            >
+            <Link href="/signup" className="tk-btn tk-btn-sm tk-btn-leaf">
               Get started
             </Link>
           </nav>
-        </div>
-      </header>
+        </header>
+
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-14">
+          <div className="flex flex-col gap-5">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-extrabold">
+              <Icon name="pin" size={15} className="text-leaf" />
+              Built for Ghana
+            </span>
+            <h1 className="font-display text-[clamp(2.4rem,7vw,4.25rem)] font-bold leading-[1.04]">
+              Clean your street.
+              <br />
+              <span className="text-gold">Get paid for it.</span>
+            </h1>
+            <p className="max-w-xl text-lg font-semibold leading-relaxed text-on-forest-muted">
+              Spot rubbish, rally your neighbours and clear it. Every cleanup
+              earns points, and every kilo you deliver pays cedis to your MoMo.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/signup" className="tk-btn tk-btn-leaf">
+                Start your first quest
+                <Icon name="forward" size={20} />
+              </Link>
+              <Link href="/map" className="tk-btn tk-btn-on-dark">
+                <Icon name="map" size={20} />
+                See it on the map
+              </Link>
+            </div>
+          </div>
+
+          <ul className="flex flex-col gap-3">
+            {STEPS.map((step) => (
+              <li
+                key={step.title}
+                className="flex items-center gap-3.5 rounded-lg bg-white/8 p-4"
+              >
+                <span
+                  className={cn(
+                    "grid size-12 shrink-0 place-items-center rounded-md",
+                    TONE[step.tone].solid,
+                    TONE[step.tone].on,
+                  )}
+                >
+                  <Icon name={step.icon} size={24} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-lg font-semibold">
+                    {step.title}
+                  </span>
+                  <span className="block text-sm font-semibold text-on-forest-muted">
+                    {step.body}
+                  </span>
+                </span>
+                <span
+                  className={cn(
+                    "hidden shrink-0 text-right font-display text-base font-semibold sm:block",
+                    step.tone === "gold" ? "text-gold" : "text-leaf",
+                  )}
+                >
+                  {step.reward}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <main>
-        <section className="mx-auto max-w-6xl px-5 pb-14 pt-16 text-center sm:pt-24">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-xs font-semibold text-primary-ink">
-            <Icon name="pin" size={13} />
-            Built for Ghana
-          </p>
-          <h1 className="mx-auto max-w-3xl font-display text-[clamp(2.5rem,8vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink">
-            Snap it. Clean it.{" "}
-            <span className="text-primary-ink">Get paid.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted">
-            Report waste in your neighbourhood, team up with people nearby to
-            clear it, and turn the points you earn into mobile money.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/signup"
-              className="flex h-13 items-center gap-2 whitespace-nowrap rounded-md bg-primary px-7 text-[15px] font-semibold text-on-primary transition-opacity hover:opacity-90"
-            >
-              Start reporting
-              <Icon name="forward" size={17} />
-            </Link>
-            <Link
-              href="/issues"
-              className="flex h-13 items-center whitespace-nowrap rounded-md border border-border bg-surface px-7 text-[15px] font-semibold text-ink transition-colors hover:bg-surface-2"
-            >
-              Browse issues
-            </Link>
-          </div>
-        </section>
-
         {stats && (
-          <section className="mx-auto max-w-5xl px-5 pb-16">
+          <section className="mx-auto -mt-8 max-w-5xl px-5">
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { value: stats.total_users.toLocaleString(), label: "Warriors" },
-                {
-                  value: stats.resolved_issues.toLocaleString(),
-                  label: "Areas cleaned",
-                },
-                {
-                  value: stats.open_issues.toLocaleString(),
-                  label: "Open issues",
-                },
-                {
-                  value: `${formatKg(stats.total_kg_collected)} kg`,
-                  label: "Waste collected",
-                },
+                { value: stats.total_users.toLocaleString(), label: "Warriors", icon: "users" as const, tone: "leaf" as const },
+                { value: stats.resolved_issues.toLocaleString(), label: "Areas cleaned", icon: "check" as const, tone: "lagoon" as const },
+                { value: stats.open_issues.toLocaleString(), label: "Open quests", icon: "quest" as const, tone: "ember" as const },
+                { value: `${formatKg(stats.total_kg_collected)} kg`, label: "Waste collected", icon: "recycle" as const, tone: "gold" as const },
               ].map((s) => (
-                <div
-                  key={s.label}
-                  className="rounded-lg border border-border bg-surface px-4 py-5 text-center"
-                >
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="numeric text-2xl font-bold text-ink sm:text-3xl">
-                    {s.value}
-                  </dd>
-                  <dd className="mt-1 text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted">
+                <div key={s.label} className="tk-card flex flex-col gap-1.5 p-4">
+                  <span className={cn("grid size-9 place-items-center rounded-sm", TONE[s.tone].soft)}>
+                    <Icon name={s.icon} size={18} className={TONE[s.tone].ink} />
+                  </span>
+                  <dt className="order-last text-xs font-extrabold text-ink-muted">
                     {s.label}
+                  </dt>
+                  <dd className="numeric text-2xl font-semibold text-ink sm:text-3xl">
+                    {s.value}
                   </dd>
                 </div>
               ))}
@@ -147,58 +167,47 @@ export default function LandingPage() {
           </section>
         )}
 
-        <section className="border-y border-border bg-surface py-16">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="text-center font-display text-3xl font-bold text-ink sm:text-4xl">
-              How it works
-            </h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {STEPS.map((step, i) => (
-                <div
-                  key={step.title}
-                  className="flex flex-col gap-3 rounded-lg border border-border bg-canvas p-6"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-md bg-primary-soft">
-                      <Icon
-                        name={step.icon}
-                        size={20}
-                        className="text-primary-ink"
-                      />
-                    </span>
-                    <span className="numeric text-sm font-bold text-ink-muted">
-                      0{i + 1}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-ink-muted">
-                    {step.body}
-                  </p>
-                </div>
-              ))}
-            </div>
+        <section className="mx-auto max-w-6xl px-5 py-16">
+          <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
+            Three ways to earn
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {STEPS.map((step) => (
+              <div key={step.title} className="tk-card flex flex-col gap-3 p-6">
+                <span className={cn("grid size-14 place-items-center rounded-md", TONE[step.tone].soft)}>
+                  <Icon name={step.icon} size={28} className={TONE[step.tone].ink} />
+                </span>
+                <h3 className="font-display text-2xl font-semibold text-ink">
+                  {step.title}
+                </h3>
+                <p className="text-base font-semibold leading-relaxed text-ink-muted">
+                  {step.body}
+                </p>
+                <p className={cn("font-display text-lg font-semibold", TONE[step.tone].ink)}>
+                  {step.reward}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
         {issues.length > 0 && (
-          <section className="mx-auto max-w-6xl px-5 py-16">
+          <section className="mx-auto max-w-6xl px-5 pb-16">
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
-                <h2 className="font-display text-3xl font-bold text-ink">
-                  Happening now
+                <h2 className="font-display text-3xl font-semibold text-ink">
+                  Quests open now
                 </h2>
-                <p className="mt-1 text-sm text-ink-muted">
+                <p className="mt-1 text-base font-semibold text-ink-muted">
                   Live reports from the community.
                 </p>
               </div>
               <Link
                 href="/issues"
-                className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-primary-ink"
+                className="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-extrabold text-leaf-ink"
               >
                 See all
-                <Icon name="forward" size={14} />
+                <Icon name="forward" size={16} />
               </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -210,34 +219,30 @@ export default function LandingPage() {
         )}
 
         <section className="mx-auto max-w-6xl px-5 pb-20">
-          <div
-            className="flex flex-col items-center gap-5 rounded-xl px-6 py-14 text-center"
-            style={{
-              background: "linear-gradient(160deg, #38e07b 0%, #12a85b 100%)",
-            }}
-          >
-            <h2 className="max-w-lg font-display text-3xl font-extrabold leading-tight text-on-primary sm:text-4xl">
-              Your city gets cleaner. You get paid.
+          <div className="flex flex-col items-center gap-5 rounded-xl bg-forest px-6 py-14 text-center text-on-forest">
+            <LogoMark size={72} className="tk-pop" />
+            <h2 className="max-w-lg font-display text-3xl font-bold leading-tight sm:text-4xl">
+              Your street gets cleaner.{" "}
+              <span className="text-gold">You get paid.</span>
             </h2>
-            <p className="max-w-md text-sm text-on-primary/75">
-              It takes one photo to start. Join thousands already earning.
+            <p className="max-w-md text-base font-semibold text-on-forest-muted">
+              It takes one photo to start your first quest.
             </p>
-            <Link
-              href="/signup"
-              className="flex h-13 items-center whitespace-nowrap rounded-md bg-on-primary px-8 text-[15px] font-semibold text-primary transition-opacity hover:opacity-90"
-            >
+            <Link href="/signup" className="tk-btn tk-btn-gold">
               Create your account
             </Link>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-border py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-[13px] text-ink-muted">
-          <p>© {new Date().getFullYear()} Tankas</p>
+      <footer className="border-t-2 border-border py-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-sm font-bold text-ink-muted">
+          <span className="flex items-center gap-3">
+            <LogoMark size={24} />© {new Date().getFullYear()} Tankas
+          </span>
           <nav className="flex gap-5">
             <Link href="/issues" className="hover:text-ink">
-              Issues
+              Quests
             </Link>
             <Link href="/leaderboard" className="hover:text-ink">
               Leaderboard

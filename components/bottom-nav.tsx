@@ -5,69 +5,56 @@ import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-// Five destinations plus the centre action. Map earns a slot because finding
-// nearby work is the core loop, and it is otherwise only reachable from a
-// small icon in the Issues header.
-const items: { href: string; icon: IconName; label: string }[] = [
-  { href: "/dashboard", icon: "home", label: "Home" },
-  { href: "/issues", icon: "list", label: "Issues" },
-  { href: "/map", icon: "map", label: "Map" },
-  { href: "/leaderboard", icon: "trophy", label: "Ranks" },
-  { href: "/profile", icon: "user", label: "Profile" },
+// Four destinations around the raised Report action, as in design/tankas.pen.
+// Map also lights up on the list view of issues; Profile lives behind the
+// avatar on Today.
+const items: { href: string; icon: IconName; label: string; also?: string[] }[] = [
+  { href: "/dashboard", icon: "home", label: "Today", also: ["/collections", "/profile", "/pledges"] },
+  { href: "/map", icon: "map", label: "Map", also: ["/issues", "/groups"] },
+  { href: "/leaderboard", icon: "trophy", label: "Ranks", also: ["/warriors"] },
+  { href: "/redeem", icon: "wallet", label: "Wallet" },
 ];
 
-/** Floating capsule tab bar. Report sits in the middle as a raised action. */
+/** Floating tab bar. Report sits in the middle as a raised leaf button. */
 export function BottomNav() {
   const pathname = usePathname();
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+  const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (item: (typeof items)[number]) =>
+    under(item.href) || (item.also ?? []).some(under);
 
   const tab = (item: (typeof items)[number]) => {
-    const active = isActive(item.href);
+    const active = isActive(item);
     return (
       <Link
         key={item.href}
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl transition-colors",
-          active ? "bg-primary-soft" : "hover:bg-surface-2",
+          "flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-md transition-colors",
+          active ? "bg-leaf-soft text-leaf-ink" : "text-ink-muted hover:bg-surface-2",
         )}
       >
-        <Icon
-          name={item.icon}
-          size={20}
-          className={active ? "text-primary-ink" : "text-ink-muted"}
-        />
-        <span
-          className={cn(
-            "text-[9px] leading-none",
-            active ? "font-semibold text-primary-ink" : "text-ink-muted",
-          )}
-        >
-          {item.label}
-        </span>
+        <Icon name={item.icon} size={24} />
+        <span className="text-xs font-extrabold leading-none">{item.label}</span>
       </Link>
     );
   };
 
-  // One padding declaration for the bottom inset: `safe-bottom` and `pb-3`
-  // both set padding-bottom, so one was silently overriding the other.
   return (
     <nav
       aria-label="Primary"
       className="fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(var(--tabbar-gap)+env(safe-area-inset-bottom,0px))] lg:hidden"
     >
-      <div className="glass mx-auto flex h-15 max-w-md items-center gap-0.5 rounded-full border border-border p-1.5 shadow-[0_6px_20px_-4px_rgb(14_26_19/0.22)]">
+      <div className="mx-auto flex h-[var(--tabbar-capsule)] max-w-md items-center gap-1 rounded-xl border-2 border-border bg-surface p-2 shadow-float">
         {items.slice(0, 2).map(tab)}
 
         <div className="flex h-full flex-1 items-center justify-center">
           <Link
             href="/report"
             aria-label="Report an issue"
-            className="grid size-11 place-items-center rounded-full bg-primary shadow-[0_4px_12px_-2px_rgb(56_224_123/0.4)] transition-transform active:scale-95"
+            className="grid size-[60px] place-items-center rounded-full bg-leaf text-on-leaf shadow-[0_4px_0_var(--leaf-edge)] transition-transform active:translate-y-1 active:shadow-none"
           >
-            <Icon name="plus" size={22} className="text-on-primary" />
+            <Icon name="plus" size={28} strokeWidth={2.4} />
           </Link>
         </div>
 
