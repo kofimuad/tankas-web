@@ -79,10 +79,6 @@ export default function LandingPage() {
 
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-14">
           <div className="flex flex-col gap-5">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-extrabold">
-              <Icon name="pin" size={15} className="text-leaf" />
-              Built for Ghana
-            </span>
             <h1 className="font-display text-[clamp(2.4rem,7vw,4.25rem)] font-bold leading-[1.04]">
               Clean your street.
               <br />
